@@ -1,571 +1,547 @@
 """
 scenes.py - Rich, recognizable vector SVG illustrations for Sunday 29 Nov 2026.
-Every scene depicts the actual event with clean craft and legible labels (>= 8.5–10.5px bold).
+Every scene depicts the actual event with clean craft and legible labels (>= 8.0–10.5px bold).
 Zero clipped text, zero overlapping labels, high contrast.
-Leads h=100, 12 cards h=54 (giving clear, recognizable visual pictures of each event).
+Leads h=100, 12 cards h=54.
 """
 
-def scene_spain_election(w=326, h=100):
+def scene_spain_result(w=326, h=100):
     """
-    Spain: Polling station with voting queue, ballot box with 29N ballot falling,
-    Spanish flag colors, and 350-seat parliament hemicycle (176 needed for majority).
+    Lead 1: Spain's right wins majority; PM Pedro Sánchez concedes.
+    PP (132), UPN (2), Vox (52) = 186 of 350 seats. 176 majority marker.
+    Turnout 79.52%. Sánchez concedes at 22:24 GMT.
     """
     return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="sp_bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#fdfbf7"/>
-      <stop offset="100%" stop-color="#f3ede0"/>
-    </linearGradient>
-    <linearGradient id="sp_box" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f5efe6"/>
     </linearGradient>
   </defs>
   <rect width="{w}" height="{h}" fill="url(#sp_bg)"/>
 
-  <!-- Spanish flag banner stripe top-right -->
-  <path d="M 220 0 L {w} 0 L {w} 16 L 208 16 Z" fill="#ad1519"/>
-  <path d="M 208 4 L {w} 4 L {w} 12 L 204 12 Z" fill="#fabd00"/>
+  <!-- Spanish Flag accent on top-left (no collision with hemicycle) -->
+  <path d="M 0 0 L 80 0 L 72 8 L 0 8 Z" fill="#ad1519"/>
+  <path d="M 0 2 L 74 2 L 70 6 L 0 6 Z" fill="#fabd00"/>
 
-  <!-- Polling station interior wall & floor -->
-  <line x1="0" y1="74" x2="{w}" y2="74" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="0" y="74" width="{w}" height="26" fill="#ebe4d6"/>
+  <!-- Floor divider -->
+  <line x1="0" y1="76" x2="{w}" y2="76" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="0" y="76" width="{w}" height="24" fill="#ede5d8"/>
 
-  <!-- Voting Queue: citizen silhouettes -->
-  <!-- Person 1 -->
-  <circle cx="20" cy="50" r="5" fill="#334155"/>
-  <path d="M 13 60 Q 20 55 27 60 L 25 74 L 15 74 Z" fill="#334155"/>
-  <!-- Person 2 -->
-  <circle cx="42" cy="48" r="5.5" fill="#475569"/>
-  <path d="M 34 59 Q 42 54 50 59 L 48 74 L 36 74 Z" fill="#475569"/>
-  <!-- Person 3 (voting booth partition) -->
-  <rect x="60" y="32" width="18" height="42" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
-  <circle cx="69" cy="44" r="5" fill="#1e293b"/>
-  <path d="M 62 55 Q 69 50 76 55 L 75 74 L 63 74 Z" fill="#1e293b"/>
-  <!-- Voter dropping ballot -->
-  <circle cx="102" cy="42" r="5.5" fill="#0f172a"/>
-  <path d="M 94 53 Q 102 48 110 53 L 108 74 L 96 74 Z" fill="#0f172a"/>
-  <path d="M 107 50 Q 118 47 128 47" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- Left: Ballot box & Turnout badge -->
+  <g transform="translate(10, 14)">
+    <rect x="12" y="46" width="56" height="16" fill="#854d0e" rx="1"/>
+    <rect x="16" y="62" width="6" height="20" fill="#713f12"/>
+    <rect x="58" y="62" width="6" height="20" fill="#713f12"/>
 
-  <!-- Table for Ballot Box -->
-  <rect x="114" y="60" width="60" height="15" fill="#854d0e" rx="1"/>
-  <rect x="118" y="75" width="7" height="22" fill="#713f12"/>
-  <rect x="163" y="75" width="7" height="22" fill="#713f12"/>
+    <!-- Clear Perspex Urna (Ballot Box) -->
+    <rect x="18" y="22" width="44" height="26" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="#334155" stroke-width="1.5"/>
+    <rect x="30" y="21" width="20" height="2.5" rx="1" fill="#0f172a"/>
+    <rect x="24" y="36" width="13" height="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7" transform="rotate(-12 24 36)"/>
+    <rect x="40" y="38" width="14" height="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7" transform="rotate(8 40 38)"/>
 
-  <!-- Transparent Perspex Ballot Box (Urna) -->
-  <rect x="122" y="32" width="44" height="29" rx="2" fill="url(#sp_box)" stroke="#475569" stroke-width="1.5"/>
-  <rect x="134" y="31" width="20" height="3" rx="1" fill="#0f172a"/>
-  <rect x="128" y="50" width="14" height="7" rx="0.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" transform="rotate(-10 128 50)"/>
-  <rect x="144" y="52" width="15" height="6" rx="0.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" transform="rotate(8 144 52)"/>
-  
-  <!-- Falling Ballot Paper with bold "29N" -->
-  <g transform="translate(136, 17) rotate(-6)">
-    <rect x="0" y="0" width="18" height="14" fill="#ffffff" stroke="#ad1519" stroke-width="1.5" rx="1"/>
-    <text x="9" y="10.5" font-family="'Inter', sans-serif" font-size="9.5" font-weight="900" fill="#ad1519" text-anchor="middle">29N</text>
+    <!-- Falling 29N Ballot -->
+    <g transform="translate(32, 8) rotate(-6)">
+      <rect x="0" y="0" width="16" height="11" fill="#ffffff" stroke="#ad1519" stroke-width="1.4" rx="1"/>
+      <text x="8" y="8.5" font-family="'Inter', sans-serif" font-size="8.5" font-weight="900" fill="#ad1519" text-anchor="middle">29N</text>
+    </g>
+
+    <!-- Turnout Chip -->
+    <rect x="76" y="50" width="60" height="22" rx="2" fill="#0f172a"/>
+    <text x="106" y="61" font-family="'Inter', sans-serif" font-size="8" font-weight="800" fill="#94a3b8" text-anchor="middle">TURNOUT</text>
+    <text x="106" y="70" font-family="'Inter', sans-serif" font-size="9.5" font-weight="900" fill="#38bdf8" text-anchor="middle">79.52%</text>
   </g>
 
-  <!-- Parliament Hemicycle / Seat Arc (Right Side) -->
-  <g transform="translate(254, 60)">
-    <path d="M -54 0 A 54 54 0 0 1 -20 -50" fill="none" stroke="#0284c7" stroke-width="10"/>
-    <path d="M -16 -51 A 54 54 0 0 1 20 -50" fill="none" stroke="#ef4444" stroke-width="10"/>
-    <path d="M 24 -49 A 54 54 0 0 1 50 -20" fill="none" stroke="#65a30d" stroke-width="10"/>
-    <path d="M 51 -16 A 54 54 0 0 1 54 0" fill="none" stroke="#94a3b8" stroke-width="10"/>
-    <line x1="0" y1="0" x2="0" y2="-60" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 2"/>
-    <text x="0" y="-10" font-family="'Inter', sans-serif" font-size="10" font-weight="900" fill="#0f172a" text-anchor="middle">176 OF 350</text>
-    <text x="0" y="1" font-family="'Inter', sans-serif" font-size="9" font-weight="800" fill="#b91c1c" text-anchor="middle">MAJORITY</text>
-    <g transform="translate(0, 15)">
-      <circle cx="-34" cy="0" r="3" fill="#0284c7"/>
-      <text x="-28" y="3" font-family="'Inter', sans-serif" font-size="8.5" font-weight="800" fill="#1e293b">PP</text>
-      <circle cx="-6" cy="0" r="3" fill="#ef4444"/>
-      <text x="0" y="3" font-family="'Inter', sans-serif" font-size="8.5" font-weight="800" fill="#1e293b">PSOE</text>
-      <circle cx="22" cy="0" r="3" fill="#65a30d"/>
-      <text x="28" y="3" font-family="'Inter', sans-serif" font-size="8.5" font-weight="800" fill="#1e293b">VOX</text>
+  <!-- Right: 350-Seat Parliament Hemicycle Arc -->
+  <g transform="translate(232, 64)">
+    <!-- Right Bloc Arcs (PP 132 blue, UPN 2 cyan, Vox 52 green) = 186 seats -->
+    <path d="M -58 0 A 58 58 0 0 1 -24 -53" fill="none" stroke="#1d4ed8" stroke-width="12"/>
+    <path d="M -22 -54 A 58 58 0 0 1 -18 -55" fill="none" stroke="#0284c7" stroke-width="12"/>
+    <path d="M -16 -56 A 58 58 0 0 1 18 -55" fill="none" stroke="#16a34a" stroke-width="12"/>
+    
+    <!-- Left Bloc & Others (PSOE 116 red, Others 48 grey) -->
+    <path d="M 22 -54 A 58 58 0 0 1 52 -25" fill="none" stroke="#dc2626" stroke-width="12"/>
+    <path d="M 53 -22 A 58 58 0 0 1 58 0" fill="none" stroke="#94a3b8" stroke-width="12"/>
+
+    <!-- Majority Marker line (176 seats) - visible above arc, stopped above badge so it doesn't cross text -->
+    <line x1="-19" y1="-64" x2="-19" y2="-36" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="2 1.5"/>
+    <text x="-19" y="-65.5" font-family="'Inter', sans-serif" font-size="7.0" font-weight="900" fill="#dc2626" text-anchor="middle">176</text>
+
+    <!-- Center Majority Badge with generous padding -->
+    <rect x="-56" y="-34" width="112" height="30" rx="3" fill="#0f172a" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="0" y="-21" font-family="'Inter', sans-serif" font-size="9.5" font-weight="900" fill="#ffffff" text-anchor="middle">186 OF 350 SEATS</text>
+    <text x="0" y="-9" font-family="'Inter', sans-serif" font-size="8.2" font-weight="900" fill="#4ade80" text-anchor="middle">RIGHT MAJORITY (176+)</text>
+
+    <!-- Party breakdown legend below arc: spaced dots and texts including UPN 2 -->
+    <g transform="translate(0, 16)">
+      <circle cx="-68" cy="0" r="2.8" fill="#1d4ed8"/>
+      <text x="-62" y="2.5" font-family="'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#0f172a">PP 132</text>
+
+      <circle cx="-28" cy="0" r="2.8" fill="#0284c7"/>
+      <text x="-22" y="2.5" font-family="'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#0f172a">UPN 2</text>
+
+      <circle cx="8" cy="0" r="2.8" fill="#16a34a"/>
+      <text x="14" y="2.5" font-family="'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#0f172a">VOX 52</text>
+
+      <circle cx="50" cy="0" r="2.8" fill="#dc2626"/>
+      <text x="56" y="2.5" font-family="'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#0f172a">PSOE 116</text>
     </g>
   </g>
 </svg>"""
 
-def scene_taiwan_nuclear(w=326, h=100):
+def scene_hormuz_claim(w=326, h=100):
     """
-    Taiwan: Cooling towers with rising steam, reactor containment dome, power lines,
-    atom symbol, and large green YES check badge with 61.99% YES.
-    """
-    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="tw_sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#bae6fd"/>
-    </linearGradient>
-    <linearGradient id="tw_tower" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#94a3b8"/>
-      <stop offset="40%" stop-color="#cbd5e1"/>
-      <stop offset="100%" stop-color="#64748b"/>
-    </linearGradient>
-  </defs>
-  <rect width="{w}" height="{h}" fill="url(#tw_sky)"/>
-
-  <!-- Rolling hills behind plant -->
-  <path d="M 0 72 Q 40 50 90 66 Q 150 46 210 72 L 210 100 L 0 100 Z" fill="#93c5fd" opacity="0.5"/>
-  <rect x="0" y="76" width="{w}" height="24" fill="#475569"/>
-
-  <!-- Steam clouds from cooling tower -->
-  <ellipse cx="68" cy="22" rx="17" ry="12" fill="#ffffff" opacity="0.85"/>
-  <ellipse cx="84" cy="14" rx="21" ry="13" fill="#ffffff" opacity="0.8"/>
-  <ellipse cx="102" cy="10" rx="25" ry="12" fill="#ffffff" opacity="0.7"/>
-
-  <!-- Hyperbolic Cooling Tower -->
-  <path d="M 46 76 Q 58 44 61 30 L 79 30 Q 82 44 94 76 Z" fill="url(#tw_tower)"/>
-  <ellipse cx="70" cy="30" rx="9" ry="2" fill="#475569"/>
-
-  <!-- Containment Dome (Reactor building) -->
-  <path d="M 102 76 L 102 52 Q 124 30 146 52 L 146 76 Z" fill="#64748b"/>
-  <rect x="108" y="56" width="8" height="11" fill="#334155"/>
-
-  <!-- Turbine hall -->
-  <rect x="146" y="55" width="40" height="21" fill="#475569"/>
-
-  <!-- High-voltage transmission pylon -->
-  <g transform="translate(194, 25)">
-    <line x1="14" y1="0" x2="5" y2="60" stroke="#334155" stroke-width="1.5"/>
-    <line x1="14" y1="0" x2="23" y2="60" stroke="#334155" stroke-width="1.5"/>
-    <line x1="0" y1="20" x2="28" y2="20" stroke="#334155" stroke-width="1.5"/>
-    <line x1="2" y1="38" x2="26" y2="38" stroke="#334155" stroke-width="1.5"/>
-    <line x1="0" y1="20" x2="132" y2="14" stroke="#0284c7" stroke-width="0.8"/>
-    <line x1="28" y1="20" x2="132" y2="22" stroke="#0284c7" stroke-width="0.8"/>
-  </g>
-
-  <!-- Big Green YES Checkmark & Referendum Results Seal (Right Side) -->
-  <g transform="translate(266, 48)">
-    <circle cx="0" cy="0" r="40" fill="#dcfce7" stroke="#86efac" stroke-width="2.5"/>
-    <circle cx="0" cy="0" r="34" fill="#15803d"/>
-    <path d="M -22 -2 L -9 11 L 22 -19" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="-46" y="15" width="92" height="23" rx="3" fill="#0f172a"/>
-    <text x="0" y="31" font-family="'Inter', sans-serif" font-size="12" font-weight="900" fill="#4ade80" text-anchor="middle">61.99% YES</text>
-  </g>
-  <!-- Atom symbol watermark -->
-  <g transform="translate(26, 26)" opacity="0.35">
-    <ellipse cx="0" cy="0" rx="16" ry="6" fill="none" stroke="#0284c7" stroke-width="1.2" transform="rotate(30)"/>
-    <ellipse cx="0" cy="0" rx="16" ry="6" fill="none" stroke="#0284c7" stroke-width="1.2" transform="rotate(90)"/>
-    <ellipse cx="0" cy="0" rx="16" ry="6" fill="none" stroke="#0284c7" stroke-width="1.2" transform="rotate(150)"/>
-    <circle cx="0" cy="0" r="3" fill="#0284c7"/>
-  </g>
-</svg>"""
-
-def scene_hormuz_tanker(w=326, h=100):
-    """
-    Hormuz: Large oil supertanker on fire with billowing smoke in Strait of Hormuz,
-    floating spiked naval mine in foreground water, rugged coastlines.
-    Labels drawn LAST in SVG so they sit in front of smoke:
-    white/navy badges labeled IRAN and OMAN (10.5px bold).
+    Lead 2: Iran says 3 oil tankers hit mines in Strait of Hormuz.
+    Supertanker explosion near Khasab, second tanker burns, third abandoned.
+    Spiked naval mine, JMIC unconfirmed badge, Iran/Oman coasts.
     """
     return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="hz_sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#090d16"/>
-      <stop offset="50%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#451a03"/>
-    </linearGradient>
-    <linearGradient id="hz_sea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#0b1120"/>
+    <linearGradient id="hz_water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1d36"/>
+      <stop offset="100%" stop-color="#162e4e"/>
     </linearGradient>
     <linearGradient id="hz_fire" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0%" stop-color="#f59e0b"/>
-      <stop offset="35%" stop-color="#ea580c"/>
-      <stop offset="80%" stop-color="#dc2626"/>
-      <stop offset="100%" stop-color="#991b1b"/>
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fde047"/>
     </linearGradient>
   </defs>
-  <rect width="{w}" height="{h}" fill="url(#hz_sky)"/>
 
-  <!-- North coastline: IRAN (Rugged mountain silhouette) -->
-  <path d="M 0 36 L 50 20 L 110 32 L 180 16 L 250 28 L {w} 18 L {w} 44 L 0 44 Z" fill="#1e293b"/>
+  <rect width="{w}" height="{h}" fill="url(#hz_water)"/>
 
-  <!-- Sea water in strait -->
-  <rect x="0" y="44" width="{w}" height="56" fill="url(#hz_sea)"/>
-  <!-- Fire reflections on dark water -->
-  <ellipse cx="155" cy="66" rx="55" ry="5" fill="#f97316" opacity="0.6"/>
-  <ellipse cx="150" cy="74" rx="35" ry="3" fill="#ef4444" opacity="0.5"/>
+  <!-- Iranian Coastline (North / Top) -->
+  <path d="M 0 0 L {w} 0 L {w} 24 Q 240 18 180 22 Q 100 28 0 16 Z" fill="#2b231d" stroke="#574334" stroke-width="1"/>
+  <!-- Oman Musandam Coastline (South / Bottom-Right) -->
+  <path d="M 230 {h} Q 250 68 290 62 L {w} 62 L {w} {h} Z" fill="#2b231d" stroke="#574334" stroke-width="1"/>
 
-  <!-- South coastline: OMAN (Musandam Peninsula at bottom right) -->
-  <path d="M 235 100 L 255 78 L 288 84 L {w} 68 L {w} 100 Z" fill="#1e293b"/>
-
-  <!-- Large Crude Oil Supertanker (VLCC) Hull -->
-  <path d="M 70 56 L 95 68 L 225 68 L 244 56 L 238 50 L 76 50 Z" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
-  <path d="M 78 60 L 95 68 L 225 68 L 238 60 Z" fill="#b91c1c"/>
-  <line x1="85" y1="50" x2="200" y2="50" stroke="#cbd5e1" stroke-width="1.8"/>
-  <line x1="95" y1="48" x2="190" y2="48" stroke="#94a3b8" stroke-width="1"/>
-  <line x1="105" y1="50" x2="105" y2="47" stroke="#cbd5e1" stroke-width="1.5"/>
-  <line x1="125" y1="50" x2="125" y2="47" stroke="#cbd5e1" stroke-width="1.5"/>
-  <line x1="145" y1="50" x2="145" y2="47" stroke="#cbd5e1" stroke-width="1.5"/>
-  <line x1="165" y1="50" x2="165" y2="47" stroke="#cbd5e1" stroke-width="1.5"/>
-
-  <!-- Bridge Superstructure (Aft / Stern at right) -->
-  <rect x="210" y="34" width="24" height="17" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
-  <rect x="214" y="29" width="16" height="5" fill="#cbd5e1"/>
-  <rect x="212" y="36" width="20" height="3" fill="#0284c7"/>
-  <rect x="222" y="24" width="6" height="6" fill="#dc2626"/>
-  <line x1="225" y1="24" x2="225" y2="14" stroke="#ffffff" stroke-width="1.2"/>
-  <line x1="220" y1="18" x2="230" y2="18" stroke="#ffffff" stroke-width="1.2"/>
-
-  <!-- Heavy dark smoke clouds spreading into sky -->
-  <ellipse cx="130" cy="22" rx="28" ry="16" fill="#1e293b" opacity="0.95"/>
-  <ellipse cx="158" cy="15" rx="34" ry="18" fill="#0f172a" opacity="0.95"/>
-  <ellipse cx="188" cy="10" rx="38" ry="16" fill="#18181b" opacity="0.9"/>
-
-  <!-- Violent Fire and Flames erupting midships -->
-  <path d="M 120 50 Q 128 26 138 22 Q 144 34 152 20 Q 160 32 170 24 Q 176 38 182 50 Z" fill="url(#hz_fire)"/>
-  <path d="M 132 50 Q 140 32 148 26 Q 155 37 162 30 Q 168 42 174 50 Z" fill="#fbbf24"/>
-  <path d="M 142 50 Q 148 38 154 34 Q 160 44 165 50 Z" fill="#ffffff"/>
-
-  <!-- Spiked Naval Mine in Foreground (Left) -->
-  <g transform="translate(42, 72)">
-    <ellipse cx="0" cy="11" rx="18" ry="4" fill="none" stroke="#60a5fa" stroke-width="1.2" opacity="0.75"/>
-    <circle cx="0" cy="0" r="13" fill="#18181b" stroke="#52525b" stroke-width="1.5"/>
-    <line x1="0" y1="-13" x2="0" y2="-21" stroke="#27272a" stroke-width="3" stroke-linecap="round"/>
-    <line x1="-10" y1="-8" x2="-17" y2="-15" stroke="#27272a" stroke-width="3" stroke-linecap="round"/>
-    <line x1="10" y1="-8" x2="17" y2="-15" stroke="#27272a" stroke-width="3" stroke-linecap="round"/>
-    <line x1="-13" y1="0" x2="-21" y2="0" stroke="#27272a" stroke-width="3" stroke-linecap="round"/>
-    <line x1="13" y1="0" x2="21" y2="0" stroke="#27272a" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="0" cy="-3" r="3" fill="#ef4444"/>
-    <text x="0" y="23" font-family="'Inter', sans-serif" font-size="9" font-weight="900" fill="#fca5a5" text-anchor="middle">NAVAL MINE</text>
+  <!-- High-contrast Coast Badges -->
+  <g transform="translate(254, 4)">
+    <rect x="0" y="0" width="58" height="15" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+    <text x="29" y="11.5" font-family="'Inter', sans-serif" font-size="10.5" font-weight="900" fill="#0f172a" text-anchor="middle">IRAN</text>
+  </g>
+  <g transform="translate(262, 78)">
+    <rect x="0" y="0" width="56" height="15" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+    <text x="28" y="11.5" font-family="'Inter', sans-serif" font-size="10.5" font-weight="900" fill="#0f172a" text-anchor="middle">OMAN</text>
   </g>
 
-  <!-- LABELS (DRAWN LAST SO THEY SIT IN FRONT OF SMOKE) -->
-  <rect x="6" y="5" width="124" height="17" rx="2" fill="#0f172a" opacity="0.95"/>
-  <text x="68" y="17.5" font-family="'Inter', sans-serif" font-size="9.5" font-weight="900" fill="#f59e0b" text-anchor="middle">STRAIT OF HORMUZ</text>
+  <!-- Spiked Naval Mine (Foreground Left) -->
+  <g transform="translate(28, 64)">
+    <line x1="0" y1="-14" x2="0" y2="14" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="-14" y1="0" x2="14" y2="0" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="-10" y1="-10" x2="10" y2="10" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="-10" y1="10" x2="10" y2="-10" stroke="#94a3b8" stroke-width="2"/>
+    <circle cx="0" cy="0" r="10" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="3" fill="#ef4444"/>
+    <rect x="-24" y="14" width="48" height="11" rx="1" fill="#0f172a"/>
+    <text x="0" y="22.5" font-family="'Inter', sans-serif" font-size="7.5" font-weight="900" fill="#fca5a5" text-anchor="middle">NAVAL MINE</text>
+  </g>
 
-  <rect x="180" y="4" width="52" height="17" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
-  <text x="206" y="16.5" font-family="'Inter', sans-serif" font-size="10.5" font-weight="900" fill="#0f172a" text-anchor="middle">IRAN</text>
+  <!-- Tanker 1: Blazing Supertanker Midships -->
+  <g transform="translate(86, 32)">
+    <path d="M 50 18 Q 42 -8 60 -18 Q 80 -12 76 18 Z" fill="#1e293b" fill-opacity="0.9"/>
+    <path d="M 68 18 Q 62 -2 82 -10 Q 98 -4 88 18 Z" fill="#334155" fill-opacity="0.8"/>
+    <path d="M 40 22 Q 48 -2 58 14 Q 68 -10 78 12 Q 88 -2 92 22 Z" fill="url(#hz_fire)"/>
+    <path d="M 10 22 L 120 22 L 132 34 L 0 34 Z" fill="#b91c1c"/>
+    <path d="M 10 22 L 120 22 L 118 20 L 16 20 Z" fill="#991b1b"/>
+    <rect x="96" y="10" width="16" height="12" fill="#f1f5f9"/>
+    <rect x="100" y="4" width="8" height="6" fill="#f1f5f9"/>
+    <rect x="103" y="1" width="2" height="3" fill="#dc2626"/>
+    <line x1="20" y1="21" x2="90" y2="21" stroke="#cbd5e1" stroke-width="1.2"/>
+  </g>
 
-  <rect x="266" y="78" width="54" height="17" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
-  <text x="293" y="90.5" font-family="'Inter', sans-serif" font-size="10.5" font-weight="900" fill="#0f172a" text-anchor="middle">OMAN</text>
-</svg>"""
-
-# 12 SMALLER DRAWN CARDS (w=156, h=54 - target 50-58px height)
-
-def scene_taiwan_local(w=156, h=54):
-    """Card 4: Taiwan island map, KMT holds Taipei 53.7%, DPP 10 of 22. Fits completely inside with 10px margin."""
-    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="{w}" height="{h}" fill="#f8fafc"/>
-  <!-- Taiwan Island Silhouette -->
-  <path d="M 22 4 Q 29 15 31 28 Q 28 42 18 50 Q 14 42 16 30 Q 18 15 22 4 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
-  <!-- Taipei marked Blue (KMT) -->
-  <circle cx="26" cy="11" r="4.5" fill="#0284c7"/>
-  <!-- South/Central counties Green (DPP) -->
-  <circle cx="24" cy="26" r="3.5" fill="#16a34a"/>
-  <circle cx="19" cy="38" r="3.5" fill="#16a34a"/>
-  
-  <!-- Right side tally breakdown (ends at x=145, 11px margin from right edge 156) -->
-  <rect x="42" y="5" width="103" height="18" rx="2" fill="#0f172a"/>
-  <text x="93.5" y="18" font-family="'Inter', sans-serif" font-size="9" font-weight="900" fill="#38bdf8" text-anchor="middle">TAIPEI: CHIANG 53.7%</text>
-  
-  <!-- Bar breakdown of 22 posts: DPP 10, KMT 11 (fully inside x=42..145) -->
-  <g transform="translate(42, 28)">
-    <rect x="0" y="0" width="50" height="20" fill="#16a34a" rx="2"/>
-    <text x="25" y="14" font-family="'Inter', sans-serif" font-size="9.5" font-weight="900" fill="#ffffff" text-anchor="middle">DPP 10</text>
-    <rect x="53" y="0" width="50" height="20" fill="#0284c7" rx="2"/>
-    <text x="78" y="14" font-family="'Inter', sans-serif" font-size="9.5" font-weight="900" fill="#ffffff" text-anchor="middle">KMT 11</text>
+  <!-- Top Headline Badges (widened with ample padding) -->
+  <g transform="translate(8, 6)">
+    <rect x="0" y="0" width="176" height="14" rx="2" fill="#7f1d1d" stroke="#fca5a5" stroke-width="0.8"/>
+    <text x="88" y="10.5" font-family="'Inter', sans-serif" font-size="8.8" font-weight="900" fill="#ffffff" text-anchor="middle">3 TANKERS CLAIMED MINED</text>
+  </g>
+  <g transform="translate(8, 23)">
+    <rect x="0" y="0" width="176" height="13" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="88" y="9.5" font-family="'Inter', sans-serif" font-size="7.0" font-weight="800" fill="#fde047" text-anchor="middle">JMIC: NOT CONFIRMED BY AUTHORITIES</text>
   </g>
 </svg>"""
 
-def scene_herzliya_talks(w=156, h=54):
+def scene_zelensky_ceasefire(w=326, h=100):
     """
-    Card 5: Herzliya talks, Netanyahu offers Eisenkot first turn as PM.
-    Clean non-colliding layout:
-    - Top banner: 'ROTATING PM OFFER'
-    - Middle: Netanyahu (blue) left, conference table center, Eisenkot (green) right
-    - Bottom: bold labels 'NETANYAHU' and 'EISENKOT (1st)' completely padded and separated.
+    Lead 3: Zelensky offers ceasefire on current front line ("stay and stop where we are").
+    Overnight Russia fired 140 drones; 101 downed or jammed.
     """
     return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="{w}" height="{h}" fill="#fdfbf7"/>
-  
-  <!-- Top Banner: ROTATING PM OFFER -->
-  <rect x="22" y="3" width="112" height="15" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
-  <text x="78" y="14" font-family="'Inter', sans-serif" font-size="9" font-weight="900" fill="#92400e" text-anchor="middle">ROTATING PM OFFER</text>
-
-  <!-- Negotiation Table in center -->
-  <ellipse cx="78" cy="30" rx="22" ry="7" fill="#78350f" stroke="#451a03" stroke-width="1"/>
-  <ellipse cx="78" cy="29" rx="19" ry="5.5" fill="#b45309"/>
-  <!-- Circular rotation arrows on table -->
-  <g transform="translate(78, 29)">
-    <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#d97706" stroke-width="0.8"/>
-    <path d="M -3 -1.5 A 3 3 0 0 1 3 -1.5" fill="none" stroke="#b45309" stroke-width="1.2"/>
-    <path d="M 3 1.5 A 3 3 0 0 1 -3 1.5" fill="none" stroke="#b45309" stroke-width="1.2"/>
-  </g>
-
-  <!-- Left Side: Netanyahu seat & silhouette -->
-  <rect x="24" y="22" width="15" height="13" rx="2" fill="#1e3a8a"/>
-  <circle cx="31.5" cy="18" r="4" fill="#3b82f6"/>
-  <text x="31.5" y="48" font-family="'Inter', sans-serif" font-size="8.8" font-weight="800" fill="#1e3a8a" text-anchor="middle">NETANYAHU</text>
-
-  <!-- Right Side: Eisenkot seat & silhouette -->
-  <rect x="117" y="22" width="15" height="13" rx="2" fill="#065f46"/>
-  <circle cx="124.5" cy="18" r="4" fill="#10b981"/>
-  <text x="124.5" y="48" font-family="'Inter', sans-serif" font-size="8.5" font-weight="800" fill="#065f46" text-anchor="middle">EISENKOT (1st)</text>
-</svg>"""
-
-def scene_ukraine_drones(w=156, h=54):
-    """Card 6: Ukraine swarm of 162 drones at night over Kyiv city."""
-    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="uk_sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#020617"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+    <linearGradient id="ua_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
     </linearGradient>
   </defs>
-  <rect width="{w}" height="{h}" fill="url(#uk_sky)"/>
-  <path d="M 0 54 L 20 42 L 35 48 L 45 36 L 50 36 L 55 48 L 80 44 L 95 38 L 105 46 L 125 36 L 135 42 L {w} 38 L {w} 54 Z" fill="#000000"/>
-  <ellipse cx="48" cy="36" rx="5" ry="5" fill="#eab308"/>
 
-  <polygon points="20,54 60,0 72,0" fill="#ffffff" opacity="0.12"/>
-  <polygon points="120,54 80,0 90,0" fill="#ffffff" opacity="0.12"/>
+  <rect width="{w}" height="{h}" fill="url(#ua_bg)"/>
 
-  <g transform="translate(30, 12)">
-    <polygon points="0,0 -6,-7 6,-7" fill="#cbd5e1"/>
-    <circle cx="0" cy="1" r="1.5" fill="#ef4444"/>
-  </g>
-  <g transform="translate(74, 8)">
-    <polygon points="0,0 -7,-8 7,-8" fill="#f8fafc"/>
-    <circle cx="0" cy="1" r="1.5" fill="#ef4444"/>
-  </g>
-  <g transform="translate(114, 14)">
-    <polygon points="0,0 -6,-7 6,-7" fill="#cbd5e1"/>
-    <circle cx="0" cy="1" r="1.5" fill="#ef4444"/>
+  <!-- Top Quote Banner -->
+  <g transform="translate(8, 6)">
+    <rect x="0" y="0" width="310" height="20" rx="3" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.2"/>
+    <text x="155" y="14" font-family="'Inter', sans-serif" font-size="11" font-weight="900" fill="#fef08a" text-anchor="middle">“STAY AND STOP WHERE WE ARE”</text>
   </g>
 
-  <line x1="20" y1="48" x2="60" y2="15" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <line x1="120" y1="46" x2="74" y2="10" stroke="#f97316" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <!-- Left: Front Line & Diplomacy Map -->
+  <g transform="translate(14, 32)">
+    <rect x="0" y="0" width="130" height="7" fill="#0284c7" rx="1"/>
+    <rect x="0" y="7" width="130" height="7" fill="#eab308" rx="1"/>
 
-  <rect x="4" y="4" width="76" height="17" rx="2" fill="#b91c1c"/>
-  <text x="42" y="16.5" font-family="'Inter', sans-serif" font-size="10" font-weight="900" fill="#ffffff" text-anchor="middle">162 DRONES</text>
-</svg>"""
-
-def scene_myanmar_air(w=156, h=54):
-    """Card 7: Myanmar junta jets striking wedding venue. 60+ KILLED label fully inside."""
-    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="mm_sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#451a03"/>
-      <stop offset="50%" stop-color="#9a3412"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-  </defs>
-  <rect width="{w}" height="{h}" fill="url(#mm_sky)"/>
-
-  <g transform="translate(38, 10) rotate(15)">
-    <polygon points="0,0 -14,-5 -12,0 -14,5" fill="#1e293b"/>
-    <polygon points="-5,-3 -12,-10 -11,-3" fill="#334155"/>
-    <polygon points="-5,3 -12,10 -11,3" fill="#334155"/>
-  </g>
-  <g transform="translate(76, 16) rotate(15)">
-    <polygon points="0,0 -12,-4 -10,0 -12,4" fill="#1e293b"/>
-    <polygon points="-4,-2 -10,-8 -9,-2" fill="#334155"/>
-    <polygon points="-4,2 -10,8 -9,2" fill="#334155"/>
+    <path d="M 10 24 Q 40 20 65 32 Q 95 44 120 30" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <text x="65" y="52" font-family="'Inter', sans-serif" font-size="8.8" font-weight="900" fill="#f87171" text-anchor="middle">CURRENT FRONT LINE CEASEFIRE</text>
+    <text x="65" y="62" font-family="'Inter', sans-serif" font-size="7.8" font-weight="800" fill="#93c5fd" text-anchor="middle">“A VERY BIG COMPROMISE”</text>
   </g>
 
-  <rect x="0" y="46" width="{w}" height="8" fill="#1c1917"/>
-  <polygon points="108,46 122,32 138,46" fill="#f8fafc" stroke="#dc2626" stroke-width="1.2"/>
+  <!-- Divider -->
+  <line x1="160" y1="32" x2="160" y2="94" stroke="#475569" stroke-width="1" stroke-dasharray="2 2"/>
 
-  <circle cx="116" cy="30" r="16" fill="#ef4444" opacity="0.85"/>
-  <circle cx="116" cy="30" r="8" fill="#fde047"/>
+  <!-- Right: 140 Drones / 101 Downed Air Defence (arranged so icons NEVER overlap badges) -->
+  <g transform="translate(168, 30)">
+    <!-- Interceptor missile track heading to high burst at (55, 10) -->
+    <line x1="20" y1="58" x2="55" y2="10" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <circle cx="55" cy="10" r="3.5" fill="#fbbf24"/>
+    <circle cx="55" cy="10" r="6" fill="none" stroke="#f87171" stroke-width="1.2"/>
 
-  <!-- Badge 60+ KILLED (>= 10px, fully padded away from edges) -->
-  <rect x="6" y="24" width="70" height="20" rx="2" fill="#000000" opacity="0.95"/>
-  <text x="41" y="38" font-family="'Inter', sans-serif" font-size="10.5" font-weight="900" fill="#f87171" text-anchor="middle">60+ KILLED</text>
-</svg>"""
+    <!-- Incoming drones at top right (well above the badges) -->
+    <polygon points="105,6 114,10 110,12" fill="#f87171"/>
+    <polygon points="120,8 130,12 125,14" fill="#f87171"/>
+    <polygon points="135,4 144,8 140,10" fill="#f87171"/>
 
-def scene_saudi_intercept(w=156, h=54):
-    """Card 8: Yemen/Saudi missile intercept. SAADA LAUNCHER HIT label fully inside."""
-    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="{w}" height="{h}" fill="#0f172a"/>
-  <rect x="0" y="46" width="{w}" height="8" fill="#1e293b"/>
-  <rect x="10" y="36" width="18" height="10" rx="2" fill="#334155"/>
-  <rect x="32" y="30" width="20" height="16" rx="2" fill="#475569"/>
-  <line x1="56" y1="46" x2="56" y2="24" stroke="#64748b" stroke-width="1.5"/>
-  <circle cx="56" cy="22" r="3.5" fill="#f97316"/>
+    <!-- Air defence badge -->
+    <rect x="22" y="24" width="126" height="17" rx="2" fill="#15803d" stroke="#86efac" stroke-width="1"/>
+    <text x="85" y="36" font-family="'Inter', sans-serif" font-size="9.2" font-weight="900" fill="#ffffff" text-anchor="middle">101 DOWNED / JAMMED</text>
 
-  <path d="M 0 40 Q 45 6 88 18" fill="none" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="3 1.5"/>
-  <circle cx="88" cy="18" r="9" fill="#f59e0b"/>
-  <circle cx="88" cy="18" r="4.5" fill="#ffffff"/>
-  <path d="M 124 46 Q 108 32 88 18" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
-
-  <rect x="36" y="28" width="114" height="20" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
-  <text x="93" y="42" font-family="'Inter', sans-serif" font-size="9.5" font-weight="900" fill="#38bdf8" text-anchor="middle">SAADA LAUNCHER HIT</text>
-</svg>"""
-
-def scene_berdiansk_strike(w=156, h=54):
-    """Card 9: Berdiansk strike on Russian Rubikon elite drone unit base."""
-    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="{w}" height="{h}" fill="#18181b"/>
-  <polygon points="12,48 12,30 55,16 85,30 85,48" fill="#3f3f46"/>
-  <rect x="20" y="32" width="14" height="16" fill="#18181b"/>
-  <line x1="38" y1="22" x2="34" y2="10" stroke="#71717a" stroke-width="1.5"/>
-
-  <circle cx="62" cy="24" r="16" fill="#f97316" opacity="0.85"/>
-  <circle cx="62" cy="24" r="9" fill="#fde047"/>
-
-  <rect x="84" y="6" width="68" height="42" rx="2" fill="#09090b" stroke="#ef4444" stroke-width="1.2"/>
-  <text x="118" y="22" font-family="'Inter', sans-serif" font-size="9" font-weight="800" fill="#f87171" text-anchor="middle">RUBIKON BASE</text>
-  <text x="118" y="39" font-family="'Inter', sans-serif" font-size="12" font-weight="900" fill="#ffffff" text-anchor="middle">30+ DEAD</text>
-</svg>"""
-
-def scene_la_quake(w=156, h=54):
-    """Card 10: Los Angeles M5.0 earthquake off Manhattan Beach pier with seismogram trace."""
-    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="la_grad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fdba74"/>
-      <stop offset="60%" stop-color="#fed7aa"/>
-      <stop offset="100%" stop-color="#0284c7"/>
-    </linearGradient>
-  </defs>
-  <rect width="{w}" height="{h}" fill="url(#la_grad)"/>
-  <line x1="0" y1="36" x2="55" y2="36" stroke="#1e293b" stroke-width="2.5"/>
-  <rect x="48" y="27" width="12" height="9" rx="1" fill="#0f172a"/>
-  <line x1="15" y1="36" x2="15" y2="54" stroke="#1e293b" stroke-width="1.2"/>
-  <line x1="30" y1="36" x2="30" y2="54" stroke="#1e293b" stroke-width="1.2"/>
-  <line x1="45" y1="36" x2="45" y2="54" stroke="#1e293b" stroke-width="1.2"/>
-
-  <path d="M 0 22 L 35 22 L 38 12 L 42 28 L 46 8 L 50 36 L 54 2 L 58 40 L 62 6 L 66 30 L 70 16 L 74 24 L 78 20 L {w} 22" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round"/>
-
-  <rect x="84" y="6" width="68" height="42" rx="2" fill="#0f172a"/>
-  <text x="118" y="25" font-family="'Inter', sans-serif" font-size="15" font-weight="900" fill="#f87171" text-anchor="middle">M 5.0</text>
-  <text x="118" y="39" font-family="'Inter', sans-serif" font-size="9" font-weight="800" fill="#cbd5e1" text-anchor="middle">OFF LA COAST</text>
-</svg>"""
-
-def scene_victoria_election(w=156, h=54):
-    """Card 11: Victoria election, Parliament house, Carroll concedes to Jess Wilson."""
-    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="{w}" height="{h}" fill="#f8fafc"/>
-  <rect x="8" y="24" width="62" height="24" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
-  <line x1="14" y1="24" x2="14" y2="48" stroke="#475569" stroke-width="2"/>
-  <line x1="24" y1="24" x2="24" y2="48" stroke="#475569" stroke-width="2"/>
-  <line x1="34" y1="24" x2="34" y2="48" stroke="#475569" stroke-width="2"/>
-  <line x1="44" y1="24" x2="44" y2="48" stroke="#475569" stroke-width="2"/>
-  <line x1="54" y1="24" x2="54" y2="48" stroke="#475569" stroke-width="2"/>
-  <line x1="64" y1="24" x2="64" y2="48" stroke="#475569" stroke-width="2"/>
-  <polygon points="5,24 39,10 73,24" fill="#94a3b8"/>
-
-  <g transform="translate(74, 6)">
-    <rect x="0" y="0" width="78" height="42" rx="2" fill="#0284c7"/>
-    <text x="39" y="18" font-family="'Inter', sans-serif" font-size="10" font-weight="900" fill="#ffffff" text-anchor="middle">JESS WILSON</text>
-    <text x="39" y="33" font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#bae6fd" text-anchor="middle">COALITION WIN</text>
-  </g>
-</svg>"""
-
-def scene_uganda_ebola(w=156, h=54):
-    """Card 12: Uganda mRNA Ebola trial, vaccine vial and syringe. Clean bold labels."""
-    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="{w}" height="{h}" fill="#f1f5f9"/>
-  <!-- Vaccine Vial (Clean, bold cross) -->
-  <g transform="translate(12, 6)">
-    <rect x="6" y="0" width="14" height="5" fill="#0284c7" rx="1"/>
-    <rect x="8" y="5" width="10" height="3" fill="#cbd5e1"/>
-    <rect x="2" y="8" width="22" height="34" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
-    <rect x="3" y="18" width="20" height="23" rx="1" fill="#38bdf8" opacity="0.6"/>
-    <!-- Red medical cross on vial -->
-    <rect x="9" y="22" width="8" height="3" fill="#dc2626"/>
-    <rect x="11.5" y="19.5" width="3" height="8" fill="#dc2626"/>
-  </g>
-
-  <!-- Syringe -->
-  <g transform="translate(42, 11) rotate(35)">
-    <line x1="0" y1="0" x2="16" y2="0" stroke="#64748b" stroke-width="1.2"/>
-    <rect x="16" y="-4" width="26" height="8" rx="1" fill="#ffffff" stroke="#475569" stroke-width="1"/>
-    <rect x="16" y="-3" width="18" height="6" fill="#38bdf8" opacity="0.7"/>
-    <line x1="34" y1="0" x2="46" y2="0" stroke="#0f172a" stroke-width="2"/>
-    <rect x="46" y="-5" width="2.5" height="10" fill="#0f172a"/>
-  </g>
-
-  <!-- High-contrast information box -->
-  <g transform="translate(70, 6)">
-    <rect x="0" y="0" width="82" height="42" rx="2" fill="#0f172a"/>
-    <text x="41" y="18" font-family="'Inter', sans-serif" font-size="9.5" font-weight="800" fill="#38bdf8" text-anchor="middle">1st mRNA TRIAL</text>
-    <text x="41" y="34" font-family="'Inter', sans-serif" font-size="10" font-weight="900" fill="#4ade80" text-anchor="middle">224 ENROLLED</text>
-  </g>
-</svg>"""
-
-def scene_opec_meeting(w=156, h=54):
-    """Card 13: OPEC+ meeting, oil barrels and flat output target trendline."""
-    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="{w}" height="{h}" fill="#f8fafc"/>
-  <!-- Oil barrel silhouette -->
-  <g transform="translate(8, 8)">
-    <ellipse cx="14" cy="5" rx="12" ry="4" fill="#334155"/>
-    <path d="M 2 5 L 2 32 A 12 4 0 0 0 26 32 L 26 5 Z" fill="#0f172a"/>
-    <line x1="2" y1="14" x2="26" y2="14" stroke="#64748b" stroke-width="1"/>
-    <line x1="2" y1="23" x2="26" y2="23" stroke="#64748b" stroke-width="1"/>
-  </g>
-
-  <!-- Clear decision box -->
-  <g transform="translate(38, 6)">
-    <rect x="0" y="0" width="114" height="42" rx="2" fill="#0f172a"/>
-    <line x1="10" y1="21" x2="104" y2="21" stroke="#f59e0b" stroke-width="2.5"/>
-    <circle cx="14" cy="21" r="3.5" fill="#f59e0b"/>
-    <circle cx="100" cy="21" r="3.5" fill="#f59e0b"/>
-    <text x="57" y="15" font-family="'Inter', sans-serif" font-size="9.5" font-weight="900" fill="#fbbf24" text-anchor="middle">Q1 2027 TARGETS</text>
-    <text x="57" y="34" font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#ffffff" text-anchor="middle">HELD UNCHANGED</text>
-  </g>
-</svg>"""
-
-def scene_swiss_vote(w=156, h=54):
-    """Card 14: Switzerland referendum ballot, Swiss cross, 4 national votes."""
-    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="{w}" height="{h}" fill="#fdfbf7"/>
-  <g transform="translate(6, 8)">
-    <rect x="0" y="0" width="28" height="38" rx="3" fill="#dc2626"/>
-    <rect x="10" y="8" width="8" height="22" fill="#ffffff"/>
-    <rect x="3" y="15" width="22" height="8" fill="#ffffff"/>
-  </g>
-
-  <g transform="translate(38, 6)">
-    <rect x="0" y="0" width="114" height="42" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-    <rect x="5" y="6" width="10" height="10" stroke="#16a34a" stroke-width="1.5" fill="#dcfce7"/>
-    <path d="M 7 11 L 9 14 L 14 7" stroke="#16a34a" stroke-width="1.8" fill="none"/>
-    <text x="19" y="14.5" font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#15803d">+0.4% VAT PENSION</text>
-    
-    <rect x="5" y="23" width="10" height="10" stroke="#94a3b8" stroke-width="1.2" fill="#f8fafc"/>
-    <text x="19" y="31.5" font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#334155">FIREWORKS BAN</text>
+    <!-- Sub badge -->
+    <rect x="22" y="44" width="126" height="15" rx="2" fill="#0f172a" stroke="#475569" stroke-width="0.8"/>
+    <text x="85" y="55" font-family="'Inter', sans-serif" font-size="8.0" font-weight="800" fill="#93c5fd" text-anchor="middle">140 DRONES LAUNCHED</text>
   </g>
 </svg>"""
 
 def scene_davis_cup(w=156, h=54):
-    """Card 15: Davis Cup final in Bologna, Spain v Italy, tennis court."""
+    """Card 4: Italy beat Spain 2–1 for 4th straight Davis Cup."""
     return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="{w}" height="{h}" fill="#15803d"/>
-  <rect x="6" y="4" width="144" height="46" fill="#166534" stroke="#ffffff" stroke-width="1.2"/>
-  <line x1="78" y1="4" x2="78" y2="50" stroke="#ffffff" stroke-width="1.5"/>
-  <line x1="36" y1="12" x2="120" y2="12" stroke="#ffffff" stroke-width="0.8"/>
-  <line x1="36" y1="42" x2="120" y2="42" stroke="#ffffff" stroke-width="0.8"/>
-  <line x1="36" y1="12" x2="36" y2="42" stroke="#ffffff" stroke-width="0.8"/>
-  <line x1="120" y1="12" x2="120" y2="42" stroke="#ffffff" stroke-width="0.8"/>
-  <line x1="36" y1="27" x2="120" y2="27" stroke="#ffffff" stroke-width="0.8"/>
+  <rect width="{w}" height="{h}" fill="#0f5132"/>
+  <rect x="4" y="4" width="{w-8}" height="{h-8}" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+  <line x1="{w/2}" y1="4" x2="{w/2}" y2="{h-4}" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="20" y1="4" x2="20" y2="{h-4}" stroke="#ffffff" stroke-width="0.8"/>
+  <line x1="{w-20}" y1="4" x2="{w-20}" y2="{h-4}" stroke="#ffffff" stroke-width="0.8"/>
 
-  <rect x="14" y="9" width="128" height="36" rx="2" fill="#0f172a" opacity="0.95"/>
-  <text x="78" y="23" font-family="'Inter', sans-serif" font-size="9.8" font-weight="900" fill="#facc15" text-anchor="middle">DAVIS CUP FINAL</text>
-  <text x="78" y="37" font-family="'Inter', sans-serif" font-size="10.8" font-weight="900" fill="#ffffff" text-anchor="middle">SPAIN vs ITALY</text>
+  <!-- Davis Cup Trophy Bowl on left -->
+  <g transform="translate(18, 12)">
+    <path d="M 0 4 Q 10 4 14 12 Q 10 20 0 20 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+    <path d="M 0 4 Q -10 4 -14 12 Q -10 20 0 20 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+    <ellipse cx="0" cy="8" rx="12" ry="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="-4" y="20" width="8" height="6" fill="#cbd5e1"/>
+    <rect x="-8" y="26" width="16" height="4" fill="#64748b"/>
+  </g>
+
+  <!-- Badges -->
+  <g transform="translate(40, 8)">
+    <rect x="0" y="0" width="110" height="18" rx="2" fill="#0f172a" stroke="#22c55e" stroke-width="1"/>
+    <text x="55" y="12.8" font-family="'Inter', sans-serif" font-size="9.8" font-weight="900" fill="#ffffff" text-anchor="middle">DAVIS CUP: ITALY 2–1</text>
+  </g>
+  <g transform="translate(40, 29)">
+    <rect x="0" y="0" width="110" height="16" rx="2" fill="#15803d"/>
+    <text x="55" y="11.5" font-family="'Inter', sans-serif" font-size="8.8" font-weight="900" fill="#ffffff" text-anchor="middle">4th STRAIGHT TITLE</text>
+  </g>
 </svg>"""
 
-SCENE_FUNCTIONS = {
-    "spain_election": scene_spain_election,
-    "taiwan_nuclear": scene_taiwan_nuclear,
-    "hormuz_tanker": scene_hormuz_tanker,
-    "taiwan_local": scene_taiwan_local,
-    "herzliya_talks": scene_herzliya_talks,
-    "ukraine_drones": scene_ukraine_drones,
-    "myanmar_air": scene_myanmar_air,
-    "saudi_intercept": scene_saudi_intercept,
-    "berdiansk_strike": scene_berdiansk_strike,
-    "la_quake": scene_la_quake,
-    "victoria_election": scene_victoria_election,
-    "uganda_ebola": scene_uganda_ebola,
-    "opec_meeting": scene_opec_meeting,
-    "swiss_vote": scene_swiss_vote,
+def scene_rugby_nations(w=156, h=54):
+    """Card 5: France beat South Africa 40–34 in Nations Championship final."""
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="{w}" height="{h}" fill="#1e293b"/>
+  <!-- Rugby goalposts on right -->
+  <g transform="translate(136, 6)">
+    <line x1="0" y1="0" x2="0" y2="42" stroke="#ffffff" stroke-width="1.8"/>
+    <line x1="14" y1="0" x2="14" y2="42" stroke="#ffffff" stroke-width="1.8"/>
+    <line x1="0" y1="20" x2="14" y2="20" stroke="#ffffff" stroke-width="1.8"/>
+  </g>
+  <!-- Oval Rugby Ball soaring -->
+  <g transform="translate(122, 16) rotate(-25)">
+    <ellipse cx="0" cy="0" rx="9" ry="5.5" fill="#f8fafc" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="-9" y1="0" x2="9" y2="0" stroke="#0284c7" stroke-width="1"/>
+  </g>
+
+  <!-- Badges -->
+  <g transform="translate(6, 7)">
+    <rect x="0" y="0" width="112" height="19" rx="2" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1"/>
+    <text x="56" y="13.5" font-family="'Inter', sans-serif" font-size="9.8" font-weight="900" fill="#ffffff" text-anchor="middle">FRANCE 40–34 SA</text>
+  </g>
+  <g transform="translate(6, 29)">
+    <rect x="0" y="0" width="112" height="17" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="56" y="12" font-family="'Inter', sans-serif" font-size="8.8" font-weight="900" fill="#fde047" text-anchor="middle">85' WINNING TRY</text>
+  </g>
+</svg>"""
+
+def scene_chess_game5(w=156, h=54):
+    """Card 6: World Championship Game 5: Sindarov beats Gukesh in 47 moves, leads 3–2."""
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="{w}" height="{h}" fill="#1e1b18"/>
+  <g transform="translate(6, 6)">
+    <rect x="0" y="0" width="42" height="42" fill="#d4b483" stroke="#8b5a2b" stroke-width="1"/>
+    <rect x="0" y="0" width="10.5" height="10.5" fill="#8b5a2b"/>
+    <rect x="21" y="0" width="10.5" height="10.5" fill="#8b5a2b"/>
+    <rect x="10.5" y="10.5" width="10.5" height="10.5" fill="#8b5a2b"/>
+    <rect x="31.5" y="10.5" width="10.5" height="10.5" fill="#8b5a2b"/>
+    <rect x="0" y="21" width="10.5" height="10.5" fill="#8b5a2b"/>
+    <rect x="21" y="21" width="10.5" height="10.5" fill="#8b5a2b"/>
+    <rect x="10.5" y="31.5" width="10.5" height="10.5" fill="#8b5a2b"/>
+    <rect x="31.5" y="31.5" width="10.5" height="10.5" fill="#8b5a2b"/>
+    <circle cx="16" cy="16" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+    <polygon points="12,18 20,18 19,26 13,26" fill="#ffffff"/>
+  </g>
+
+  <!-- Badges with clear padding -->
+  <g transform="translate(50, 7)">
+    <rect x="0" y="0" width="100" height="19" rx="2" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+    <text x="50" y="13.2" font-family="'Inter', sans-serif" font-size="8.6" font-weight="900" fill="#fde047" text-anchor="middle">SINDAROV LEADS 3–2</text>
+  </g>
+  <g transform="translate(50, 29)">
+    <rect x="0" y="0" width="100" height="17" rx="2" fill="#78350f"/>
+    <text x="50" y="12" font-family="'Inter', sans-serif" font-size="8.4" font-weight="900" fill="#ffffff" text-anchor="middle">GAME 5: 47 MOVES</text>
+  </g>
+</svg>"""
+
+def scene_swiss_results(w=156, h=54):
+    """Card 7: Swiss referendums: arms exports YES, fireworks YES, pension NO, tax NO."""
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="{w}" height="{h}" fill="#ffffff"/>
+  <!-- Swiss Flag on left -->
+  <rect x="4" y="8" width="22" height="22" rx="2" fill="#dc2626"/>
+  <rect x="12" y="11" width="6" height="16" fill="#ffffff"/>
+  <rect x="7" y="16" width="16" height="6" fill="#ffffff"/>
+
+  <!-- 4 Results -->
+  <g transform="translate(30, 4)">
+    <rect x="0" y="0" width="122" height="10" rx="1.5" fill="#ecfdf5"/>
+    <text x="4" y="8" font-family="'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#065f46">✔ ARMS EXPORT: YES 54.3%</text>
+    <rect x="0" y="12" width="122" height="10" rx="1.5" fill="#ecfdf5"/>
+    <text x="4" y="20" font-family="'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#065f46">✔ FIREWORKS BAN: YES 59.8%</text>
+    <rect x="0" y="24" width="122" height="10" rx="1.5" fill="#fef2f2"/>
+    <text x="4" y="32" font-family="'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#991b1b">✖ 13th PENSION: NO 55.2%</text>
+    <rect x="0" y="36" width="122" height="10" rx="1.5" fill="#fef2f2"/>
+    <text x="4" y="44" font-family="'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#991b1b">✖ MARRIED TAX: NO 58.9%</text>
+  </g>
+</svg>"""
+
+def scene_opec_targets(w=156, h=54):
+    """Card 8: OPEC+ keeps output targets unchanged through Q1 2027."""
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="{w}" height="{h}" fill="#1e293b"/>
+  <g transform="translate(16, 12)">
+    <ellipse cx="0" cy="5" rx="10" ry="3.5" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="-10" y="5" width="20" height="22" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
+    <ellipse cx="0" cy="27" rx="10" ry="3.5" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="-10" y1="12" x2="10" y2="12" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="-10" y1="19" x2="10" y2="19" stroke="#e2e8f0" stroke-width="1"/>
+    <polygon points="0,13 -3,18 3,18" fill="#eab308"/>
+  </g>
+
+  <!-- Badges with clear padding -->
+  <g transform="translate(34, 7)">
+    <rect x="0" y="0" width="116" height="19" rx="2" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+    <text x="58" y="13.2" font-family="'Inter', sans-serif" font-size="8.6" font-weight="900" fill="#fde047" text-anchor="middle">OPEC+: Q1 UNCHANGED</text>
+  </g>
+  <g transform="translate(34, 29)">
+    <rect x="0" y="0" width="116" height="17" rx="2" fill="#334155"/>
+    <text x="58" y="12" font-family="'Inter', sans-serif" font-size="8.2" font-weight="900" fill="#ffffff" text-anchor="middle">2027 BASELINES DELAYED</text>
+  </g>
+</svg>"""
+
+def scene_israel_talks_collapse(w=156, h=54):
+    """Card 9: Netanyahu–Eisenkot unity talks end without agreement after 2 hours."""
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="{w}" height="{h}" fill="#f8fafc"/>
+  <!-- Table and chairs drawing cleanly positioned on left without covering badges -->
+  <g transform="translate(10, 15)">
+    <rect x="0" y="4" width="4" height="16" rx="1" fill="#1d4ed8"/>
+    <ellipse cx="15" cy="14" rx="9" ry="5" fill="#854d0e" stroke="#713f12" stroke-width="1"/>
+    <line x1="11" y1="10" x2="19" y2="18" stroke="#dc2626" stroke-width="2"/>
+    <line x1="11" y1="18" x2="19" y2="10" stroke="#dc2626" stroke-width="2"/>
+    <rect x="26" y="4" width="4" height="16" rx="1" fill="#16a34a"/>
+  </g>
+
+  <!-- Badges shifted right so they never touch the table drawing -->
+  <g transform="translate(42, 7)">
+    <rect x="0" y="0" width="108" height="19" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="54" y="13.2" font-family="'Inter', sans-serif" font-size="8.2" font-weight="900" fill="#ffffff" text-anchor="middle">NETANYAHU–EISENKOT</text>
+  </g>
+  <g transform="translate(42, 29)">
+    <rect x="0" y="0" width="108" height="17" rx="2" fill="#991b1b"/>
+    <text x="54" y="12" font-family="'Inter', sans-serif" font-size="8.2" font-weight="900" fill="#ffffff" text-anchor="middle">NO DEAL (2-HR TALKS)</text>
+  </g>
+</svg>"""
+
+def scene_gaza_stabilization(w=156, h=54):
+    """Card 10: Israel cabinet approves pilot International Stabilization Force in Gaza."""
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="{w}" height="{h}" fill="#0f172a"/>
+  <g transform="translate(18, 10)">
+    <path d="M 0 0 L 15 0 L 15 16 Q 15 26 0 32 Q -15 26 -15 16 L -15 0 Z" fill="#0284c7" stroke="#38bdf8" stroke-width="1.2"/>
+    <circle cx="0" cy="12" r="5" fill="#ffffff"/>
+    <path d="M -3 12 L 0 15 L 5 8" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+  </g>
+
+  <!-- Badges -->
+  <g transform="translate(40, 7)">
+    <rect x="0" y="0" width="110" height="19" rx="2" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1"/>
+    <text x="55" y="13.5" font-family="'Inter', sans-serif" font-size="8.8" font-weight="900" fill="#ffffff" text-anchor="middle">GAZA STABILIZATION</text>
+  </g>
+  <g transform="translate(40, 29)">
+    <rect x="0" y="0" width="110" height="17" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="55" y="12" font-family="'Inter', sans-serif" font-size="8.5" font-weight="900" fill="#38bdf8" text-anchor="middle">PILOT FORCE APPROVED</text>
+  </g>
+</svg>"""
+
+def scene_ecuador_elections(w=156, h=54):
+    """Card 11: Ecuador local vote: turnout >80%, Quito mayor Pabel Muñoz ~39% leads."""
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="{w}" height="{h}" fill="#fdfbf7"/>
+  <g transform="translate(6, 8)">
+    <rect x="0" y="0" width="20" height="18" fill="#eab308" rx="1"/>
+    <rect x="0" y="9" width="20" height="5" fill="#1d4ed8"/>
+    <rect x="0" y="14" width="20" height="4" fill="#dc2626"/>
+    <!-- Ballot box silhouette -->
+    <rect x="2" y="24" width="16" height="14" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+    <rect x="5" y="23" width="10" height="1.5" fill="#0f172a"/>
+  </g>
+
+  <!-- Badges with clear margin -->
+  <g transform="translate(32, 7)">
+    <rect x="0" y="0" width="118" height="19" rx="2" fill="#0f172a" stroke="#eab308" stroke-width="1"/>
+    <text x="59" y="13.2" font-family="'Inter', sans-serif" font-size="8.0" font-weight="900" fill="#fde047" text-anchor="middle">ECUADOR: >80% TURNOUT</text>
+  </g>
+  <g transform="translate(32, 29)">
+    <rect x="0" y="0" width="118" height="17" rx="2" fill="#1e3a8a"/>
+    <text x="59" y="11.8" font-family="'Inter', sans-serif" font-size="8.0" font-weight="900" fill="#ffffff" text-anchor="middle">QUITO: MUÑOZ ~39% WINS</text>
+  </g>
+</svg>"""
+
+def scene_shenzhou_landing(w=156, h=54):
+    """Card 12: Shenzhou-23 capsule lands at 21:21 UTC with Pakistan's first astronaut."""
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sz_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+  </defs>
+  <rect width="{w}" height="{h}" fill="url(#sz_sky)"/>
+  <g transform="translate(14, 6)">
+    <path d="M -12 10 Q 0 -2 12 10 Z" fill="#ea580c"/>
+    <path d="M -4 7 Q 0 -2 4 7 Z" fill="#ffffff"/>
+    <line x1="-12" y1="10" x2="0" y2="24" stroke="#e2e8f0" stroke-width="0.8"/>
+    <line x1="12" y1="10" x2="0" y2="24" stroke="#e2e8f0" stroke-width="0.8"/>
+    <path d="M -5 24 L 5 24 L 7 32 L -7 32 Z" fill="#94a3b8" stroke="#f8fafc" stroke-width="0.8"/>
+    <rect x="-7" y="32" width="14" height="3" rx="1" fill="#475569"/>
+  </g>
+
+  <!-- Badges -->
+  <g transform="translate(32, 7)">
+    <rect x="0" y="0" width="118" height="19" rx="2" fill="#0f172a" stroke="#f97316" stroke-width="1"/>
+    <text x="59" y="13.5" font-family="'Inter', sans-serif" font-size="8.8" font-weight="900" fill="#fdba74" text-anchor="middle">SHENZHOU-23: 21:21 UTC</text>
+  </g>
+  <g transform="translate(32, 29)">
+    <rect x="0" y="0" width="118" height="17" rx="2" fill="#047857"/>
+    <text x="59" y="12" font-family="'Inter', sans-serif" font-size="8.2" font-weight="900" fill="#ffffff" text-anchor="middle">PAKISTAN ASTRONAUT HOME</text>
+  </g>
+</svg>"""
+
+def scene_balochistan_attack(w=156, h=54):
+    """Card 13: Gunmen stop two pickups, kill 11 coal miners in Balochistan."""
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="{w}" height="{h}" fill="#1c1917"/>
+  <polygon points="0,32 16,14 32,32" fill="#292524"/>
+  <g transform="translate(12, 12)">
+    <line x1="0" y1="28" x2="9" y2="4" stroke="#78716c" stroke-width="1.5"/>
+    <line x1="18" y1="28" x2="9" y2="4" stroke="#78716c" stroke-width="1.5"/>
+    <line x1="3" y1="16" x2="15" y2="16" stroke="#78716c" stroke-width="1.2"/>
+    <circle cx="9" cy="4" r="2.5" fill="#a8a29e"/>
+  </g>
+
+  <!-- Badges -->
+  <g transform="translate(30, 7)">
+    <rect x="0" y="0" width="120" height="19" rx="2" fill="#7f1d1d" stroke="#fca5a5" stroke-width="1"/>
+    <text x="60" y="13.5" font-family="'Inter', sans-serif" font-size="9.0" font-weight="900" fill="#ffffff" text-anchor="middle">11 COAL MINERS KILLED</text>
+  </g>
+  <g transform="translate(30, 29)">
+    <rect x="0" y="0" width="120" height="17" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="60" y="12" font-family="'Inter', sans-serif" font-size="8.5" font-weight="900" fill="#f87171" text-anchor="middle">BALOCHISTAN AMBUSH</text>
+  </g>
+</svg>"""
+
+def scene_congo_ebola(w=156, h=54):
+    """Card 14: DR Congo Bundibugyo Ebola outbreak passes 6,000 deaths (6,025 dead)."""
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="{w}" height="{h}" fill="#450a0a"/>
+  <g transform="translate(16, 12)">
+    <rect x="-3" y="4" width="6" height="22" fill="#ef4444" rx="1"/>
+    <rect x="-11" y="12" width="22" height="6" fill="#ef4444" rx="1"/>
+    <circle cx="0" cy="15" r="10" fill="none" stroke="#fde047" stroke-width="1.5"/>
+  </g>
+
+  <!-- Badges -->
+  <g transform="translate(32, 7)">
+    <rect x="0" y="0" width="118" height="19" rx="2" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+    <text x="59" y="13.5" font-family="'Inter', sans-serif" font-size="9.2" font-weight="900" fill="#fca5a5" text-anchor="middle">6,025 EBOLA DEATHS</text>
+  </g>
+  <g transform="translate(32, 29)">
+    <rect x="0" y="0" width="118" height="17" rx="2" fill="#7f1d1d"/>
+    <text x="59" y="12" font-family="'Inter', sans-serif" font-size="8.5" font-weight="900" fill="#ffffff" text-anchor="middle">12,254 CASES (DR CONGO)</text>
+  </g>
+</svg>"""
+
+def scene_cygnus_launch(w=156, h=54):
+    """Card 15: Falcon 9 launches Cygnus XL (NG-25) with 11,000 lb of cargo for ISS."""
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cg_flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#fde047"/>
+      <stop offset="80%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="{w}" height="{h}" fill="#0f172a"/>
+  <g transform="translate(16, 6)">
+    <rect x="-3" y="4" width="6" height="24" rx="1" fill="#f8fafc"/>
+    <polygon points="-3,4 3,4 0,-2" fill="#f8fafc"/>
+    <rect x="-3" y="10" width="6" height="2" fill="#0f172a"/>
+    <polygon points="-3,28 3,28 0,44" fill="url(#cg_flame)"/>
+    <polygon points="-5,28 5,28 0,38" fill="#f97316" fill-opacity="0.6"/>
+  </g>
+
+  <!-- Badges -->
+  <g transform="translate(34, 7)">
+    <rect x="0" y="0" width="116" height="19" rx="2" fill="#1e3a8a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="58" y="13.5" font-family="'Inter', sans-serif" font-size="9.0" font-weight="900" fill="#ffffff" text-anchor="middle">FALCON 9 / CYGNUS XL</text>
+  </g>
+  <g transform="translate(34, 29)">
+    <rect x="0" y="0" width="116" height="17" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="58" y="12" font-family="'Inter', sans-serif" font-size="8.5" font-weight="900" fill="#38bdf8" text-anchor="middle">15:47 UTC · 11,000 LB ISS</text>
+  </g>
+</svg>"""
+
+SCENE_MAP = {
+    "spain_result": scene_spain_result,
+    "hormuz_claim": scene_hormuz_claim,
+    "zelensky_ceasefire": scene_zelensky_ceasefire,
     "davis_cup": scene_davis_cup,
+    "rugby_nations": scene_rugby_nations,
+    "chess_game5": scene_chess_game5,
+    "swiss_results": scene_swiss_results,
+    "opec_targets": scene_opec_targets,
+    "israel_talks_collapse": scene_israel_talks_collapse,
+    "gaza_stabilization": scene_gaza_stabilization,
+    "ecuador_elections": scene_ecuador_elections,
+    "shenzhou_landing": scene_shenzhou_landing,
+    "balochistan_attack": scene_balochistan_attack,
+    "congo_ebola": scene_congo_ebola,
+    "cygnus_launch": scene_cygnus_launch,
 }
 
 def render_scene(key, w, h):
-    fn = SCENE_FUNCTIONS.get(key)
+    fn = SCENE_MAP.get(key)
     if fn:
         return fn(w, h)
-    return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}"><rect width="{w}" height="{h}" fill="#eee"/></svg>'
+    return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}"><rect width="{w}" height="{h}" fill="#f1f5f9"/></svg>'

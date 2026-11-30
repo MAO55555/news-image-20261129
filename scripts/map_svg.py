@@ -1,7 +1,7 @@
 """
 map_svg.py - Equirectangular world map with cropped latitude [-60S, 72N] and
 dedicated EUROPE & LEVANT INSET map.
-Accurate geographic coordinates, zero overlap, all 39 numbered pins.
+All 42 stories numbered 1 to 42 at their verified places.
 """
 
 def render_world_map(w=264, h=150):
@@ -107,7 +107,7 @@ def render_world_map(w=264, h=150):
         f'<polygon points="{jp_honshu}"/>',
         f'<polygon points="{tw_pts}"/>',
         '</g>',
-        f'<text x="{round(w*0.5 + 2, 1)}" y="8" font-family="Inter,sans-serif" font-size="5" font-weight="700" fill="#475569">0° UTC</text>',
+        f'<text x="{round(w*0.5 + 2, 1)}" y="{h - 3}" font-family="Inter,sans-serif" font-size="4.8" font-weight="700" fill="#475569">0° UTC</text>',
         f'<text x="115" y="{round(eq_y - 2, 1)}" font-family="Inter,sans-serif" font-size="4.8" font-weight="700" fill="#475569">EQUATOR</text>',
     ]
 
@@ -117,39 +117,58 @@ def render_world_map(w=264, h=150):
     e_y1 = (72.0 - 58.0) * sy
     e_y2 = (72.0 - 28.0) * sy
     svg.append(f'<rect x="{round(e_x1, 1)}" y="{round(e_y1, 1)}" width="{round(e_x2 - e_x1, 1)}" height="{round(e_y2 - e_y1, 1)}" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="2 2" rx="1"/>')
-    svg.append(f'<text x="{round((e_x1 + e_x2)/2, 1)}" y="{round(e_y1 - 2, 1)}" font-family="Inter,sans-serif" font-size="4.8" font-weight="900" fill="#dc2626" text-anchor="middle">EUROPE INSET →</text>')
+    svg.append(f'<text x="{round((e_x1 + e_x2)/2, 1)}" y="{round(e_y1 - 2.5, 1)}" font-family="Inter,sans-serif" font-size="5.0" font-weight="900" fill="#dc2626" text-anchor="middle">EUROPE INSET →</text>')
 
-    # 22 MAIN MAP GLOBAL PINS:
+    # Leader lines from true location (tx, ty) to offset pin center (px, py)
+    LEADER_LINES = [
+        (170.0, 41.2, 170.0, 33.0), # 23 Tehran
+        (169.8, 53.0, 161.0, 52.0), # 16 Qatar
+        (173.4, 51.5, 178.5, 57.0), # 2 Hormuz
+        (164.1, 62.6, 163.0, 71.0), # 24 Saada
+        (182.7, 47.8, 184.0, 43.5), # 13 Balochistan
+    ]
+    svg.append('<g id="main-leaders">')
+    for tx, ty, px, py in LEADER_LINES:
+        svg.append(f'<circle cx="{tx}" cy="{ty}" r="1.2" fill="#b91c1c"/>')
+        svg.append(f'<line x1="{tx}" y1="{ty}" x2="{px}" y2="{py}" stroke="#0f172a" stroke-width="0.8"/>')
+    svg.append('</g>')
+
+    # 27 MAIN MAP GLOBAL PINS:
     MAIN_MAP_COORDS = {
-        # Americas
-        10: (45.2, 43.3),   # LA
-        28: (77.7, 35.6),   # NY
-        37: (67.6, 65.2),   # Honduras
-        16: (74.4, 82.0),   # Quito, Ecuador (clearly on South America)
+        # Americas (North & South)
+        39: (58.0, 37.5),   # USA flights (SFO/Newark)
+        41: (56.0, 53.5),   # Mexico / Canada women football
+        15: (73.5, 48.5),   # Cape Canaveral (Falcon 9)
+        40: (75.5, 30.5),   # Ottawa / Toronto
+        11: (74.4, 82.0),   # Quito, Ecuador (clear on South America)
+        42: (99.9, 107.4),  # Rio de Janeiro state, Brazil
         # Africa
-        12: (154.0, 81.0),  # Uganda (Lake Victoria)
-        # Middle East / Gulf
-        8: (164.1, 62.5),   # Saada / Riyadh
-        35: (167.3, 65.9),  # Balhaf
-        3: (173.4, 51.7),   # Hormuz
-        21: (169.7, 41.2),  # Tehran
-        # South Asia (firmly over India, Afghanistan, Bangladesh)
-        22: (184.1, 42.2),  # Asadabad (Afghanistan)
-        20: (188.6, 49.3),  # New Delhi
-        31: (191.0, 55.0),  # New Delhi (OBC)
-        30: (198.3, 54.8),  # Dhaka
+        27: (137.5, 71.5),  # Abuja, Nigeria
+        25: (152.9, 68.4),  # West Kordofan, Sudan
+        14: (153.8, 81.0),  # Kinshasa / Ituri, DR Congo
+        26: (160.8, 90.0),  # Dar es Salaam, Tanzania
+        # Middle East & Gulf (spread with leader lines)
+        24: (163.0, 71.0),  # Saada, Yemen
+        16: (161.0, 52.0),  # Lusail, Qatar
+        2:  (178.5, 57.0),  # Strait of Hormuz (Lead 2)
+        23: (170.0, 33.0),  # Tehran, Iran
+        # Central & South Asia
+        36: (184.4, 23.6),  # Astana, Kazakhstan
+        13: (184.0, 43.5),  # Kohlu, Balochistan, Pakistan
+        30: (193.5, 48.5),  # New Delhi, India
+        29: (199.0, 53.0),  # Ramgarh, Jharkhand, India
+        28: (204.5, 58.0),  # Shariatpur, Bangladesh
         # Southeast Asia
-        7: (203.1, 59.7),   # Myanmar
+        35: (208.0, 65.0),  # Pyin Oo Lwin, Myanmar
         # East Asia
-        26: (221.1, 46.4),  # Shanghai
-        23: (224.2, 37.5),  # Pyongyang
-        2: (221.1, 53.4),   # Taipei nuclear
-        4: (225.0, 58.0),   # Taipei local
-        24: (234.4, 38.0),  # Tokyo
-        25: (241.0, 39.0),  # Tokyo
-        38: (237.5, 45.0),  # Tokyo
+        12: (205.5, 34.0),  # Dongfeng, Inner Mongolia (Shenzhou)
+        34: (221.1, 53.4),  # Taipei, Taiwan
+        31: (225.1, 38.5),  # Seoul, South Korea
+        33: (230.0, 43.0),  # Hiroshima, Japan
+        32: (236.0, 40.0),  # Tokyo, Japan
         # Oceania
-        11: (238.3, 124.8), # Melbourne
+        37: (241.0, 120.0), # Sydney (Valour award)
+        38: (244.0, 129.0), # Sydney (T20 cricket)
     }
 
     svg.append('<g id="main-pins">')
@@ -168,7 +187,7 @@ def render_world_map(w=264, h=150):
 
 def render_europe_inset(w=164, h=150):
     """
-    Dedicated high-resolution inset map for Europe & Levant (17 pins).
+    Dedicated high-resolution inset map for Europe & Levant (15 pins).
     Covers lon in [-12, 42], lat in [28, 58].
     """
     isx = w / 54.0
@@ -238,25 +257,33 @@ def render_europe_inset(w=164, h=150):
         f'<text x="115" y="70" font-family="Inter,sans-serif" font-size="4.5" font-weight="700" fill="#7baec8">BLACK SEA</text>',
     ]
 
-    # 17 INSET PINS:
+    # 15 INSET PINS:
+    INSET_LEADERS = [
+        (142.0, 128.0, 147.0, 124.0), # 9 Tel Aviv
+        (138.0, 136.0, 133.0, 140.0), # 10 Gaza
+    ]
+    svg.append('<g id="inset-leaders">')
+    for tx, ty, px, py in INSET_LEADERS:
+        svg.append(f'<circle cx="{tx}" cy="{ty}" r="1.2" fill="#b91c1c"/>')
+        svg.append(f'<line x1="{tx}" y1="{ty}" x2="{px}" y2="{py}" stroke="#0f172a" stroke-width="0.8"/>')
+    svg.append('</g>')
+
     INSET_COORDS = {
-        1: (25.2, 88.0),    # Madrid
-        29: (29.8, 22.5),   # Manchester
-        17: (34.0, 32.0),   # Twickenham
-        27: (42.0, 29.0),   # London
-        36: (66.8, 22.5),   # Hamburg
-        14: (59.0, 54.0),   # Bern
-        18: (50.0, 60.0),   # Geneva
-        13: (86.3, 49.0),   # Vienna
-        15: (70.8, 67.5),   # Bologna
-        19: (74.4, 80.5),   # Rome
-        32: (96.6, 83.5),   # Tirana
-        6: (129.1, 38.0),   # Kyiv
-        39: (138.0, 48.0),  # Zaporizhzhia
-        9: (146.0, 54.0),   # Berdiansk
-        5: (140.0, 126.0),  # Herzliya
-        34: (148.0, 131.0), # Ramallah
-        33: (135.0, 137.0), # Gaza City
+        1:  (23.0, 88.0),   # Madrid (Lead 1)
+        17: (34.0, 93.0),   # Valencia (MotoGP)
+        5:  (33.0, 33.0),   # Twickenham (Rugby)
+        18: (42.0, 31.0),   # London (Arsenal v Man City)
+        7:  (59.0, 54.0),   # Bern (Swiss Referendums)
+        6:  (50.0, 60.0),   # Geneva (Chess Game 5)
+        4:  (70.8, 67.5),   # Bologna (Davis Cup Final)
+        22: (74.4, 80.5),   # Rome / Acilia (Pope Mass)
+        8:  (86.3, 49.0),   # Vienna (OPEC+)
+        20: (96.6, 83.5),   # Tirana (Protests)
+        21: (112.0, 114.0), # Crete (Migrant rescue)
+        3:  (129.1, 38.0),  # Kyiv (Lead 3 - Zelensky)
+        19: (150.0, 12.0),  # Moscow (Drone claim)
+        9:  (147.0, 124.0), # Tel Aviv (Netanyahu-Eisenkot)
+        10: (133.0, 140.0), # Gaza (Stabilization Force)
     }
 
     svg.append('<g id="inset-pins">')

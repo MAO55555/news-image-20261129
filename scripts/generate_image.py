@@ -1,6 +1,7 @@
 """
 generate_image.py - Composes HTML/CSS broadsheet, renders with headless Chrome,
 and saves deterministic, optimized 1024x1024 RGB PNG to entry.png.
+Edition 2: RESULTS IN (42 stories, 11 regions).
 """
 
 import os
@@ -8,6 +9,8 @@ import sys
 import tempfile
 import subprocess
 import hashlib
+import re
+import json
 from PIL import Image
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -17,11 +20,12 @@ from stories import (
     REGION_COUNTS,
     NUMBER_CHIPS,
     TIMELINE_ITEMS,
-    LEFT_OUT_ITEMS,
     HOW_SURE_LEGEND,
-    DATE_CHECK_NOTE,
+    DATE_CHECK_INTRO,
+    LEFT_OUT_ITEMS,
+    NOT_YET_ITEMS,
     CLAIMS_NOTE,
-    TIMING_NOTE,
+    AS_OF_NOTE,
     COLOPHON,
     STORIES,
 )
@@ -33,8 +37,8 @@ ENTRY_PNG = os.path.join(REPO_ROOT, "entry.png")
 
 def get_label_badge(label):
     color_map = {
-        "TODAY": ("#1e3a8a", "#dbeafe", "#93c5fd"),
         "OFFICIAL": ("#065f46", "#d1fae5", "#6ee7b7"),
+        "CONFIRMED": ("#1e3a8a", "#dbeafe", "#93c5fd"),
         "REPORTED": ("#334155", "#f1f5f9", "#cbd5e1"),
         "CLAIM": ("#991b1b", "#fee2e2", "#fca5a5"),
     }
@@ -48,15 +52,16 @@ def build_masthead_html():
     
     reg_colors = {
         "EUROPE": "#1e3a8a",
-        "EAST ASIA": "#047857",
         "MIDDLE EAST": "#b45309",
+        "EAST ASIA": "#047857",
         "SOUTH ASIA": "#7c2d12",
-        "LATIN AMERICA": "#4338ca",
-        "GLOBAL": "#0f766e",
-        "NORTH AMERICA": "#b91c1c",
         "AFRICA": "#92400e",
-        "SOUTHEAST ASIA": "#15803d",
+        "NORTH AMERICA": "#b91c1c",
+        "LATIN AMERICA": "#4338ca",
         "OCEANIA": "#0369a1",
+        "WORLD": "#0f766e",
+        "SOUTHEAST ASIA": "#15803d",
+        "CENTRAL ASIA": "#475569",
     }
     pills = []
     for reg, cnt in REGION_COUNTS.items():
@@ -116,7 +121,7 @@ def build_cards_html():
     cards = []
     for s in STORIES[3:15]:
         n = s["n"]
-        scene_svg = render_scene(s["scene"], 156, 54)
+        scene_svg = render_scene(s["scene"], 156, 50)
         badge = f'<span class="card-num-badge">{n}</span>'
         label_html = get_label_badge(s["label"])
         cards.append(
@@ -134,8 +139,8 @@ def build_cards_html():
     return f'<div class="cards-grid">{"".join(cards)}</div>'
 
 def build_briefs_html():
-    briefs = STORIES[15:39]
-    col_size = 8
+    briefs = STORIES[15:42]
+    col_size = 9
     cols_html = []
     for c_idx in range(3):
         col_stories = briefs[c_idx * col_size : (c_idx + 1) * col_size]
@@ -155,8 +160,8 @@ def build_briefs_html():
     return f"""
     <div class="briefs-section">
       <div class="briefs-header">
-        <span class="briefs-title">ALSO ON SUNDAY 29 NOVEMBER 2026 — 24 GLOBAL WIRE BRIEFS</span>
-        <span class="briefs-note">STORIES 16–39 · ALL VERIFIED FROM SUNDAY 29 NOV 2026</span>
+        <span class="briefs-title">ALSO ON SUNDAY 29 NOVEMBER 2026 — 27 MORE DATED STORIES</span>
+        <span class="briefs-note">STORIES 16–42 · ALL HAPPENED / FIRST REPORTED <span class="dt-chip-yellow">SUNDAY 29 NOV 2026</span></span>
       </div>
       <div class="briefs-row">{"".join(cols_html)}</div>
     </div>
@@ -176,26 +181,29 @@ def build_bottom_html():
     how_sure_items = []
     for tag, desc in HOW_SURE_LEGEND:
         badge = get_label_badge(tag)
+        if "29 Nov 2026" in desc:
+            desc = desc.replace("29 Nov 2026", '<span class="leg-dt">29 Nov 2026</span>')
         how_sure_items.append(f'<div class="hs-item">{badge} <span class="hs-desc">{desc}</span></div>')
     how_sure_html = "".join(how_sure_items)
 
     left_out_lines = "".join([f'<li>{item}</li>' for item in LEFT_OUT_ITEMS])
+    not_yet_lines = "".join([f'<li>{item}</li>' for item in NOT_YET_ITEMS])
 
     return f"""
     <div class="bottom-band">
-      <!-- 1. World Map (22 pins) -->
+      <!-- 1. World Map (27 pins) -->
       <div class="map-box">
         <div class="box-head">
-          <span>WHERE IT HAPPENED · WORLD (22 PINS)</span>
+          <span>WHERE IT HAPPENED · WORLD (27 PINS)</span>
           <span style="font-size:6.8px;color:#cbd5e1;font-weight:700;">[-60S, 72N]</span>
         </div>
         <div class="map-svg-wrap">{world_map_svg}</div>
       </div>
 
-      <!-- 2. Europe & Levant Inset (17 pins) -->
+      <!-- 2. Europe & Levant Inset (15 pins) -->
       <div class="inset-box">
         <div class="box-head" style="background:#7f1d1d;">
-          <span>EUROPE &amp; LEVANT (17 PINS)</span>
+          <span>EUROPE &amp; LEVANT (15 PINS)</span>
           <span style="font-size:6.8px;color:#fca5a5;font-weight:800;">INSET</span>
         </div>
         <div class="inset-svg-wrap">{europe_map_svg}</div>
@@ -204,7 +212,10 @@ def build_bottom_html():
       <!-- 3. Timeline & HOW SURE Legend -->
       <div class="center-box">
         <div class="tl-box">
-          <div class="box-head">UTC TIMELINE (29 NOV 2026)</div>
+          <div class="box-head">
+            <span>UTC TIMELINE</span>
+            <span class="tl-chip-dt">SUN 29 NOV 2026</span>
+          </div>
           <div class="tl-body">{timeline_html}</div>
         </div>
         <div class="hs-box">
@@ -217,12 +228,17 @@ def build_bottom_html():
       <div class="date-check-box">
         <div class="dc-head">DATE CHECK — FOR THE JUDGE</div>
         <div class="dc-body">
-          <div class="dc-intro">Every story here happened, or was first reported, on <strong>Sunday 29 November 2026</strong> (any time zone).</div>
+          <div class="dc-date-banner">
+            <span class="dc-chip-lbl">VERIFIED DATE</span>
+            <span class="dc-chip-val">SUNDAY 29 NOVEMBER 2026</span>
+          </div>
+          <div class="dc-intro">All 42 stories happened or were first reported on this Sunday:</div>
           <div class="dc-lo-title">Left out on purpose as other days' news:</div>
           <ul class="dc-list">{left_out_lines}</ul>
+          <div class="dc-ny-title">Not yet on Sunday:</div>
+          <ul class="dc-list">{not_yet_lines}</ul>
           <div class="dc-claims">{CLAIMS_NOTE}</div>
-          <div class="dc-timing">{TIMING_NOTE}</div>
-          <div class="dc-note"><strong>Note:</strong> {DATE_CHECK_NOTE}</div>
+          <div class="dc-as-of">{AS_OF_NOTE}</div>
         </div>
       </div>
     </div>
@@ -366,41 +382,42 @@ def generate_html():
     text-overflow: ellipsis;
   }}
 
-  /* 3 LEAD CARDS (Stories 1, 2, 3) - 100px scenes, dense rich content */
+  /* 3 LEAD CARDS (Stories 1, 2, 3) - 100px scenes */
   .leads-row {{
     display: flex;
-    gap: 6px;
-    height: 196px;
+    gap: 5px;
+    height: 194px;
   }}
   .lead-card {{
     flex: 1;
     background: #ffffff;
-    border: 1px solid #cfc9bd;
+    border: 1px solid #dcd7ca;
     border-radius: 2px;
-    padding: 3px;
+    padding: 2.5px 3.5px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow: hidden;
   }}
   .lead-scene {{
     width: 100%;
-    height: 100px;
+    height: 98px;
     flex-shrink: 0;
-    border-radius: 2px;
+    border-radius: 1px;
     overflow: hidden;
-    background: #f1f5f9;
   }}
   .lead-meta {{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 1.5px;
-    line-height: 11px;
+    margin-top: 1px;
+    line-height: 12px;
+    flex-shrink: 0;
   }}
   .lead-meta-left {{
-    font-size: 8.5px;
-    font-weight: 700;
-    color: #334155;
+    font-size: 8.8px;
+    font-weight: 800;
+    color: #0c192c;
     display: flex;
     align-items: center;
     gap: 3px;
@@ -408,7 +425,7 @@ def generate_html():
   .lead-num-badge {{
     background: #dc2626;
     color: #ffffff;
-    font-size: 7.5px;
+    font-size: 8px;
     font-weight: 900;
     width: 13px;
     height: 13px;
@@ -423,44 +440,51 @@ def generate_html():
     color: #0c192c;
   }}
   .lead-reg {{
-    color: #64748b;
     font-size: 7.5px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
   }}
   .lead-head {{
     font-family: 'IBM Plex Serif', 'Noto Serif Display', serif;
-    font-size: 15px;
+    font-size: 13.0px;
     font-weight: 700;
-    line-height: 16px;
+    line-height: 15.5px;
     color: #0c192c;
-    margin: 1px 0;
+    margin: 0.5px 0;
+    flex-shrink: 0;
   }}
   .lead-deck {{
-    font-size: 8.5px;
-    line-height: 10.5px;
+    font-size: 8.4px;
+    line-height: 10.4px;
     color: #334155;
-    margin: 1px 0;
+    margin: 0.5px 0;
+    flex-grow: 1;
   }}
   .lead-src {{
     font-size: 7.2px;
-    line-height: 8.5px;
+    line-height: 9px;
     color: #64748b;
     border-top: 1px dashed #e2e8f0;
     padding-top: 1px;
     margin-top: 1px;
+    margin-bottom: 0.5px;
+    flex-shrink: 0;
   }}
 
-  /* 12 SMALL CARDS (Stories 4-15) - 54px scenes (target 50-58px), zero clipping */
+  /* 12 CARDS GRID (Stories 4-15) - 50px scenes */
   .cards-grid {{
     display: grid;
     grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 1fr);
     gap: 4px;
-    height: 256px;
+    height: 272px;
   }}
   .card {{
     background: #ffffff;
     border: 1px solid #dcd7ca;
     border-radius: 2px;
-    padding: 2.5px 3px 2.5px 3px;
+    padding: 2px 3px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -468,7 +492,7 @@ def generate_html():
   }}
   .card-scene {{
     width: 100%;
-    height: 54px;
+    height: 50px;
     flex-shrink: 0;
     border-radius: 1px;
     overflow: hidden;
@@ -478,11 +502,12 @@ def generate_html():
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 1.5px;
+    margin-top: 1px;
     line-height: 11px;
+    flex-shrink: 0;
   }}
   .card-meta-left {{
-    font-size: 7.8px;
+    font-size: 7.6px;
     font-weight: 800;
     color: #0c192c;
     display: flex;
@@ -490,6 +515,8 @@ def generate_html():
     gap: 2px;
     white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 95px;
   }}
   .card-num-badge {{
     background: #dc2626;
@@ -506,17 +533,19 @@ def generate_html():
   }}
   .card-head {{
     font-family: 'IBM Plex Serif', 'Noto Serif Display', serif;
-    font-size: 10.5px;
+    font-size: 9.5px;
     font-weight: 700;
-    line-height: 11.2px;
+    line-height: 12.0px;
     color: #0c192c;
-    margin: 1px 0;
+    margin: 0.5px 0;
+    flex-shrink: 0;
   }}
   .card-deck {{
-    font-size: 8.0px;
-    line-height: 9.5px;
+    font-size: 7.4px;
+    line-height: 9.0px;
     color: #334155;
-    margin: 1px 0;
+    margin: 0.5px 0;
+    flex-grow: 1;
   }}
   .card-src {{
     font-size: 6.8px;
@@ -524,46 +553,57 @@ def generate_html():
     color: #64748b;
     border-top: 1px dashed #e2e8f0;
     padding-top: 1px;
+    margin-top: 1px;
     margin-bottom: 0.5px;
+    flex-shrink: 0;
   }}
 
-  /* BRIEFS SECTION (Stories 16-39) - 196px height, all 8 items fit easily */
+  /* BRIEFS SECTION (Stories 16-42) - 196px height */
   .briefs-section {{
+    height: 196px;
     background: #ffffff;
     border: 1px solid #dcd7ca;
     border-radius: 2px;
-    padding: 2px 4px;
-    height: 196px;
+    padding: 2px 4px 2px 4px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }}
   .briefs-header {{
-    display: flex;
-    justify-content: space-between;
-    background: #0c192c;
+    background: #0f172a;
     color: #ffffff;
     padding: 1.5px 4px;
-    font-size: 8px;
+    font-size: 7.8px;
     font-weight: 800;
     letter-spacing: 0.5px;
+    display: flex;
+    justify-content: space-between;
     line-height: 11px;
+    border-radius: 1px;
+  }}
+  .briefs-title {{
+    color: #f8fafc;
   }}
   .briefs-note {{
     color: #fde047;
     font-size: 7.2px;
-    font-weight: 700;
+  }}
+  .dt-chip-yellow {{
+    font-family: 'IBM Plex Serif', 'Georgia', serif;
+    font-size: 8.5px;
+    font-weight: 600;
+    color: #fde047;
+    letter-spacing: 0.6px;
+    font-variant-numeric: tabular-nums lining-nums;
   }}
   .briefs-row {{
     display: flex;
     gap: 6px;
-    margin-top: 1.5px;
     flex-grow: 1;
+    margin-top: 2px;
   }}
   .briefs-col {{
-    flex: 1 1 0;
-    min-width: 0;
-    padding-right: 2px;
+    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -572,10 +612,10 @@ def generate_html():
     display: flex;
     align-items: flex-start;
     gap: 3px;
-    font-size: 7.8px;
-    line-height: 9.5px;
+    font-size: 7.2px;
+    line-height: 8.5px;
     color: #1e293b;
-    padding: 0.5px 0;
+    padding: 0.2px 0;
     border-bottom: 1px dotted #e2e8f0;
     word-break: normal;
     overflow-wrap: break-word;
@@ -602,9 +642,12 @@ def generate_html():
     color: #0c192c;
     font-weight: 800;
   }}
+  .brief-deck {{
+    color: #334155;
+  }}
   .brief-src {{
     color: #64748b;
-    font-size: 7.2px;
+    font-size: 6.8px;
   }}
 
   /* BOTTOM BAND - 176px height */
@@ -675,7 +718,7 @@ def generate_html():
     border: 1px solid #dcd7ca;
     border-radius: 2px;
     padding: 2px;
-    height: 98px;
+    height: 106px;
     display: flex;
     flex-direction: column;
   }}
@@ -687,8 +730,8 @@ def generate_html():
     flex-grow: 1;
   }}
   .tl-line {{
-    font-size: 7.8px;
-    line-height: 9.8px;
+    font-size: 7.2px;
+    line-height: 8.4px;
     color: #1e293b;
     display: flex;
     gap: 3px;
@@ -696,16 +739,26 @@ def generate_html():
   .tl-time {{
     font-weight: 800;
     color: #0c192c;
-    font-variant-numeric: tabular-nums;
-    width: 42px;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: 0.2px;
+    width: 38px;
     flex-shrink: 0;
   }}
   .tl-desc {{
     color: #334155;
-    font-size: 7.8px;
+    font-size: 7.2px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }}
+
+  .tl-chip-dt {{
+    font-family: 'IBM Plex Serif', 'Georgia', serif;
+    font-size: 8.2px;
+    font-weight: 600;
+    color: #fde047;
+    letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums lining-nums;
   }}
 
   .hs-box {{
@@ -713,7 +766,7 @@ def generate_html():
     border: 1px solid #dcd7ca;
     border-radius: 2px;
     padding: 2px;
-    height: 72px;
+    height: 64px;
     display: flex;
     flex-direction: column;
   }}
@@ -728,11 +781,19 @@ def generate_html():
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 7.4px;
-    line-height: 10.0px;
+    font-size: 7.3px;
+    line-height: 9.5px;
   }}
   .hs-desc {{
     color: #334155;
+  }}
+  .leg-dt {{
+    font-family: 'IBM Plex Serif', 'Georgia', serif;
+    font-size: 7.6px;
+    font-weight: 600;
+    color: #0c192c;
+    letter-spacing: 0.4px;
+    font-variant-numeric: tabular-nums lining-nums;
   }}
 
   /* 4. Date Check Box */
@@ -742,7 +803,7 @@ def generate_html():
     background: #fff8f8;
     border: 2px solid #dc2626;
     border-radius: 2px;
-    padding: 2.5px 5px;
+    padding: 2px 5px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -758,8 +819,8 @@ def generate_html():
     padding-bottom: 1px;
   }}
   .dc-body {{
-    font-size: 8.0px;
-    line-height: 10.2px;
+    font-size: 7.3px;
+    line-height: 8.8px;
     color: #1f2937;
     margin-top: 1px;
     display: flex;
@@ -767,44 +828,79 @@ def generate_html():
     justify-content: space-between;
     flex-grow: 1;
   }}
+  .dc-date-banner {{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    border-radius: 2px;
+    padding: 1.5px 4px;
+    margin-top: 1px;
+  }}
+  .dc-chip-lbl {{
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 7.0px;
+    font-weight: 900;
+    padding: 1px 3.5px;
+    border-radius: 2px;
+    letter-spacing: 0.4px;
+    flex-shrink: 0;
+  }}
+  .dc-chip-val {{
+    font-family: 'IBM Plex Serif', 'Georgia', serif;
+    font-size: 13.0px;
+    font-weight: 600;
+    color: #991b1b;
+    letter-spacing: 0.8px;
+    font-variant-numeric: tabular-nums lining-nums;
+  }}
   .dc-intro {{
-    color: #111827;
+    font-size: 7.3px;
+    line-height: 8.8px;
+    color: #1f2937;
+    margin-top: 0.5px;
+    font-weight: 600;
   }}
   .dc-lo-title {{
     font-weight: 800;
     color: #991b1b;
     margin-top: 1px;
-    font-size: 7.8px;
+    font-size: 7.4px;
+  }}
+  .dc-ny-title {{
+    font-weight: 800;
+    color: #1e3a8a;
+    margin-top: 1px;
+    font-size: 7.4px;
   }}
   .dc-list {{
     list-style: square inside;
     color: #4b5563;
-    font-size: 7.6px;
-    line-height: 9.6px;
+    font-size: 7.1px;
+    line-height: 8.5px;
     padding-left: 2px;
   }}
   .dc-list li {{
-    margin: 0.5px 0;
+    margin: 0.3px 0;
   }}
   .dc-claims {{
-    font-size: 7.6px;
+    font-size: 7.2px;
     color: #991b1b;
-    line-height: 9.4px;
+    line-height: 8.6px;
     margin-top: 1px;
   }}
-  .dc-timing {{
-    font-size: 7.5px;
-    color: #4b5563;
-    line-height: 9.4px;
-  }}
-  .dc-note {{
-    font-size: 8.0px;
-    color: #b91c1c;
+  .dc-as-of {{
+    font-size: 7.3px;
+    color: #0f172a;
     background: #fee2e2;
-    padding: 1.5px 3px;
+    padding: 1px 3px;
     border-radius: 2px;
     border-left: 2px solid #b91c1c;
     margin-top: 1px;
+    line-height: 8.6px;
+    font-weight: 600;
   }}
 
   /* COLOPHON */
@@ -840,66 +936,202 @@ def generate_html():
     {briefs}
     {bottom}
   </div>
+  <script>
+  (function() {{
+    const errors = [];
+    const cardChecks = [];
+
+    // 1. Check all 12 cards (4-15)
+    document.querySelectorAll('.card').forEach((card, idx) => {{
+      const cardNum = idx + 4;
+      const head = card.querySelector('.card-head');
+      const deck = card.querySelector('.card-deck');
+      const src = card.querySelector('.card-src');
+
+      if (card.scrollHeight > card.clientHeight + 0.5) {{
+        errors.push(`Card ${{cardNum}}: card container scrollHeight (${{card.scrollHeight}}px) > clientHeight (${{card.clientHeight}}px)`);
+      }}
+      if (head) {{
+        if (head.scrollHeight > head.clientHeight + 0.5) {{
+          errors.push(`Card ${{cardNum}}: headline scrollHeight (${{head.scrollHeight}}px) > clientHeight (${{head.clientHeight}}px)`);
+        }}
+        if (head.scrollWidth > head.clientWidth + 0.5) {{
+          errors.push(`Card ${{cardNum}}: headline scrollWidth (${{head.scrollWidth}}px) > clientWidth (${{head.clientWidth}}px)`);
+        }}
+      }}
+      if (deck) {{
+        if (deck.scrollHeight > deck.clientHeight + 0.5) {{
+          errors.push(`Card ${{cardNum}}: deck scrollHeight (${{deck.scrollHeight}}px) > clientHeight (${{deck.clientHeight}}px)`);
+        }}
+        if (deck.scrollWidth > deck.clientWidth + 0.5) {{
+          errors.push(`Card ${{cardNum}}: deck scrollWidth (${{deck.scrollWidth}}px) > clientWidth (${{deck.clientWidth}}px)`);
+        }}
+      }}
+      if (src) {{
+        if (src.scrollHeight > src.clientHeight + 0.5) {{
+          errors.push(`Card ${{cardNum}}: source line scrollHeight (${{src.scrollHeight}}px) > clientHeight (${{src.clientHeight}}px)`);
+        }}
+        if (src.scrollWidth > src.clientWidth + 0.5) {{
+          errors.push(`Card ${{cardNum}}: source line scrollWidth (${{src.scrollWidth}}px) > clientWidth (${{src.clientWidth}}px)`);
+        }}
+      }}
+      if (deck && src) {{
+        const dRect = deck.getBoundingClientRect();
+        const sRect = src.getBoundingClientRect();
+        const gap = sRect.top - dRect.bottom;
+        if (gap < -0.1) {{
+          errors.push(`Card ${{cardNum}}: deck bottom (${{dRect.bottom.toFixed(1)}}) intersects source line top (${{sRect.top.toFixed(1)}}) by ${{(-gap).toFixed(1)}}px`);
+        }}
+        cardChecks.push({{ cardNum, gap: gap.toFixed(1), deckH: dRect.height.toFixed(1), srcH: sRect.height.toFixed(1) }});
+      }}
+    }});
+
+    // 2. Check Leads 1-3
+    document.querySelectorAll('.lead-card').forEach((lead, idx) => {{
+      const leadNum = idx + 1;
+      const head = lead.querySelector('.lead-head');
+      const deck = lead.querySelector('.lead-deck');
+      const src = lead.querySelector('.lead-src');
+
+      if (lead.scrollHeight > lead.clientHeight + 0.5) {{
+        errors.push(`Lead ${{leadNum}}: container overflow`);
+      }}
+      if (head && head.scrollHeight > head.clientHeight + 0.5) {{
+        errors.push(`Lead ${{leadNum}}: headline overflow`);
+      }}
+      if (deck && deck.scrollHeight > deck.clientHeight + 0.5) {{
+        errors.push(`Lead ${{leadNum}}: deck overflow`);
+      }}
+      if (deck && src) {{
+        const dRect = deck.getBoundingClientRect();
+        const sRect = src.getBoundingClientRect();
+        if (sRect.top - dRect.bottom < -0.1) {{
+          errors.push(`Lead ${{leadNum}}: deck intersects source line`);
+        }}
+      }}
+    }});
+
+    // 3. Check Briefs 16-42
+    document.querySelectorAll('.brief-item').forEach((b, idx) => {{
+      if (b.scrollHeight > b.clientHeight + 0.5) {{
+        errors.push(`Brief ${{idx + 16}}: item overflow`);
+      }}
+    }});
+
+    // 4. Timeline
+    document.querySelectorAll('.tl-line').forEach((tl, idx) => {{
+      if (tl.scrollHeight > tl.clientHeight + 0.5) {{
+        errors.push(`Timeline row ${{idx + 1}}: overflow`);
+      }}
+    }});
+    const tlBox = document.querySelector('.tl-box');
+    if (tlBox && tlBox.scrollHeight > tlBox.clientHeight + 0.5) {{
+      errors.push(`Timeline box: container overflow`);
+    }}
+
+    // 5. Date check
+    const dcBox = document.querySelector('.date-check-box');
+    if (dcBox && dcBox.scrollHeight > dcBox.clientHeight + 0.5) {{
+      errors.push(`Date check box: container overflow`);
+    }}
+
+    // 6. Chips
+    document.querySelectorAll('.chip').forEach((c, idx) => {{
+      if (c.scrollHeight > c.clientHeight + 0.5 || c.scrollWidth > c.clientWidth + 0.5) {{
+        errors.push(`Chip ${{idx + 1}}: overflow`);
+      }}
+    }});
+
+    const rep = document.createElement('script');
+    rep.id = 'layout-fit-results';
+    rep.type = 'application/json';
+    rep.textContent = JSON.stringify({{ errors, cardChecks }});
+    document.body.appendChild(rep);
+  }})();
+  </script>
 </body>
 </html>
 """
 
-def generate_png():
+def render_image():
     html_content = generate_html()
     
-    tmp_dir = tempfile.mkdtemp(prefix="n29_")
-    tmp_html = os.path.join(tmp_dir, "page.html")
-    tmp_png = os.path.join(tmp_dir, "screenshot.png")
-    
-    with open(tmp_html, "w", encoding="utf-8") as f:
-        f.write(html_content)
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp_html = os.path.join(tmpdir, "index.html")
+        tmp_raw_png = os.path.join(tmpdir, "raw.png")
+        
+        with open(tmp_html, "w", encoding="utf-8") as f:
+            f.write(html_content)
+        
+        chrome_cmd = [
+            "/opt/google/chrome/chrome",
+            "--headless=new",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--disable-dev-shm-usage",
+            "--hide-scrollbars",
+            "--force-device-scale-factor=1",
+            "--run-all-compositor-stages-before-draw",
+            "--no-first-run",
+            "--no-default-browser-check",
+            "--font-render-hinting=none",
+            "--disable-lcd-text",
+            '--host-rules=MAP * ~NOTFOUND',
+            "--window-size=1024,1024",
+            f"--screenshot={tmp_raw_png}",
+            "--dump-dom",
+            f"file://{tmp_html}"
+        ]
+        
+        try:
+            res = subprocess.run(
+                ["timeout", "60s"] + chrome_cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                check=True
+            )
+        except subprocess.CalledProcessError as e:
+            print("Chrome error:", e.stderr.decode('utf-8', errors='ignore'))
+            raise
 
-    chrome_cmd = [
-        "timeout", "60s",
-        "/opt/google/chrome/chrome",
-        "--headless=new",
-        "--disable-gpu",
-        "--no-sandbox",
-        "--disable-dev-shm-usage",
-        "--hide-scrollbars",
-        "--force-device-scale-factor=1",
-        "--run-all-compositor-stages-before-draw",
-        "--no-first-run",
-        "--no-default-browser-check",
-        "--font-render-hinting=none",
-        "--disable-lcd-text",
-        '--host-rules=MAP * ~NOTFOUND',
-        "--window-size=1024,1024",
-        f"--screenshot={tmp_png}",
-        f"file://{tmp_html}",
-    ]
-    
-    proc = subprocess.run(chrome_cmd, capture_output=True, text=True)
-    if proc.returncode != 0 or not os.path.exists(tmp_png):
-        print("Chrome error:", proc.stderr)
-        sys.exit(1)
+        dom_output = res.stdout.decode('utf-8', errors='ignore')
+        match = re.search(r'<script id="layout-fit-results" type="application/json">(.*?)</script>', dom_output, re.DOTALL)
+        if not match:
+            raise RuntimeError("Automatic layout fit check failed: results script tag not found in DOM dump")
 
-    img = Image.open(tmp_png).convert("RGB")
-    if img.size != (1024, 1024):
-        img = img.crop((0, 0, 1024, 1024))
-    
-    img.save(ENTRY_PNG, format="PNG", optimize=True)
+        fit_report = json.loads(match.group(1))
+        errors = fit_report.get("errors", [])
+        card_checks = fit_report.get("cardChecks", [])
 
-    try:
-        os.remove(tmp_png)
-        os.remove(tmp_html)
-        os.rmdir(tmp_dir)
-    except Exception:
-        pass
+        print("=" * 64)
+        print("AUTOMATIC LAYOUT FIT CHECK REPORT:")
+        print(f"Cards 4-15 checked: {len(card_checks)}")
+        for cc in card_checks:
+            print(f"  Card {cc['cardNum']:2d}: deck height={cc['deckH']}px, gap to source={cc['gap']}px")
+        print(f"Total layout offenders: {len(errors)}")
 
-    with open(ENTRY_PNG, "rb") as f:
-        data = f.read()
-    
-    size = len(data)
-    sha = hashlib.sha256(data).hexdigest()
-    print(f"Generated {ENTRY_PNG}")
-    print(f"Size: {size} bytes ({size / 1024:.1f} KB)")
-    print(f"SHA-256: {sha}")
+        if errors:
+            print("LAYOUT FIT OFFENDERS DETECTED:")
+            for err in errors:
+                print(f"  ❌ {err}")
+            print("=" * 64)
+            raise AssertionError(f"Build failed: {len(errors)} layout fit offender(s) found.")
+        else:
+            print("  ✅ All elements (cards, decks, headlines, sources, briefs, timeline, date check, chips) passed fit check with ZERO overflow.")
+        print("=" * 64)
+        
+        raw_im = Image.open(tmp_raw_png)
+        final_im = raw_im.convert("RGB")
+        final_im.save(ENTRY_PNG, format="PNG", optimize=True)
+        
+        with open(ENTRY_PNG, "rb") as f:
+            data = f.read()
+        sha256 = hashlib.sha256(data).hexdigest()
+        size = len(data)
+        
+        print(f"Generated {ENTRY_PNG}")
+        print(f"Size: {size} bytes ({size / 1024:.1f} KB)")
+        print(f"SHA-256: {sha256}")
 
 if __name__ == "__main__":
-    generate_png()
+    render_image()

@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261129/MAO55555/news-image-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 [![reward](https://make.fun/badge/news-image-20261129/MAO55555/news-image-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 
-A dense illustrated broadsheet summing up world news on Sunday 29 November 2026 across 39 verified, dated stories in 10 global regions. Features 15 bespoke drawn vector scenes, an equirectangular world map with all 39 story pins, 8 oversized key number chips, a verified UTC timeline, and a rigorous date-check colophon. Generated as a single, deterministic 1024x1024 RGB PNG under 400 KB with zero clipped or overlapping text.
+A dense illustrated broadsheet summing up world news on Sunday 29 November 2026 across 42 verified, dated stories in 11 global regions, with Sunday results (Spain right majority, Hormuz unconfirmed claims, front-line ceasefire offer, Davis Cup, Nations rugby, chess Game 5, Swiss referendums, OPEC+, Shenzhou landing, etc.). Features 15 bespoke drawn vector scenes, an equirectangular world map with inset covering all 42 story pins, 8 oversized key number chips, a verified UTC timeline, and a rigorous date-check colophon. Generated as a single, deterministic 1024x1024 RGB PNG under 500 KB with zero clipped or overlapping text.
 
 ## Run it
 
